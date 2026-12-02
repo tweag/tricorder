@@ -6,10 +6,10 @@ module Tricorder.CLI.Daemon
     )
 where
 
+import Atelier.Effects.Daemons.Forking (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Handles (Handles)
-import Atelier.Effects.Posix.Daemons (Daemons)
 import Atelier.Effects.Timeout (Timeout)
 import Atelier.Time (Millisecond, Second)
 import Effectful (IOE)
@@ -21,9 +21,9 @@ import Effectful.Writer.Static.Local (runWriter, tell)
 import Tricorder.API.IfThereArePendingQueries (IfThereArePendingQueries)
 import Prelude hiding (force)
 
+import Atelier.Effects.Daemons.Forking qualified as Daemons
 import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Env qualified as Env
-import Atelier.Effects.Posix.Daemons qualified as Daemons
 import Atelier.Effects.Timeout qualified as Timeout
 import Atelier.FileSystem.File qualified as File
 import Atelier.FileSystem.Path qualified as Path

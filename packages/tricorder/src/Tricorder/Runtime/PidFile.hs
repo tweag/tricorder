@@ -4,7 +4,7 @@ module Tricorder.Runtime.PidFile
     )
 where
 
-import Atelier.Effects.Posix.Daemons (PidFile (..))
+import Atelier.Effects.Daemons.PidFile (PidFile (..))
 import Effectful.Reader.Static (Reader)
 
 import Atelier.FileSystem.Path qualified as Path
