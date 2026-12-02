@@ -1,8 +1,8 @@
-module Tricorder.Daemon.Main (main, run) where
+module Tricorder.Daemon.Main (main, mainIO) where
 
 import Atelier.Signal (installTerminationHandler)
 import Data.Default (def)
-import Effectful (runEff)
+import Effectful (IOE, runEff)
 import Effectful.Concurrent (runConcurrent)
 import System.IO (stderr)
 
@@ -49,11 +49,13 @@ import Tricorder.Daemon.HookDispatch qualified as HookDispatch
 import Tricorder.Daemon.Hpack qualified as Hpack
 import Tricorder.Daemon.Hpack.Effect qualified as Hpack
 import Tricorder.Daemon.IdleTimer qualified as IdleTimer
+import Tricorder.Daemon.PidFileLock qualified as PidFileLock
 import Tricorder.Daemon.TestRunner qualified as TestRunner
 import Tricorder.Daemon.Watch qualified as Watch
 import Tricorder.Logging.Severity.Config qualified as Log.Severity.Config
 import Tricorder.Runtime.Cache qualified as Runtime.Cache
 import Tricorder.Runtime.Directory qualified as Runtime.Directory
+import Tricorder.Runtime.PidFile qualified as Runtime.PidFile
 import Tricorder.Runtime.ProjectHash qualified as Runtime.ProjectHash
 import Tricorder.Runtime.ProjectRoot qualified as Runtime.ProjectRoot
 import Tricorder.Runtime.SocketPath qualified as Runtime.SocketPath
@@ -68,21 +70,15 @@ import Tricorder.Version qualified as Version
 import Tricorder.Waiters qualified as Waiters
 
 
--- | Entry point of the standalone @tricorder-daemon@ executable. Parses its own
--- command line before running the daemon.
-main :: IO ()
-main = do
-    runEff $ Arguments.runIO $ Daemon.Arguments.run pass
-    run
+-- | Entry point for the standalone @tricorder-daemon@ executable, which parses
+-- its own (minimal) command line. @tricorder daemon run@ calls 'main' directly.
+mainIO :: IO ()
+mainIO = runEff . Arguments.runIO . Daemon.Arguments.run $ main
 
 
--- | Run the daemon without parsing the command line. Used when the CLI forks
--- the daemon in-process, where argv belongs to the CLI (e.g. @ui@).
-run :: IO ()
-run =
-    runEff
-        . Arguments.runIO
-        . runConcurrent
+main :: (IOE :> es) => Eff es ()
+main =
+    runConcurrent
         . FileSystem.runFileSystem
         . Process.runProcess
         . Environment.runEnvironment
@@ -104,6 +100,7 @@ run =
         . Log.runIO
         . FileWatcher.runIO
         . Runtime.Directory.asReader
+        . Runtime.PidFile.asReader
         . Runtime.SocketPath.asReader
         . Chan.run
         . StackProject.inputWithCache
@@ -131,6 +128,8 @@ run =
             )
         . IdleTimer.quitOnTimeout
         $ do
+            -- Claim before anything else, so a second daemon exits early.
+            PidFileLock.claim
             installTerminationHandler
             Log.info $ "Starting tricorder " <> Version.gitHash
             Conc.fork_ $ Sub.listen_ Watch.publishChange

@@ -10,7 +10,7 @@ module Tricorder.Socket.Client
     )
 where
 
-import Atelier.Effects.Daemons.Forking (Daemons)
+import Atelier.Effects.Daemons.Process (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Handles (Handle, Handles)
 import Atelier.FileSystem.Path (Path)
@@ -24,7 +24,7 @@ import System.IO.Error (isEOFError)
 import Tricorder.API.IfThereArePendingQueries (IfThereArePendingQueries)
 import Prelude hiding (force)
 
-import Atelier.Effects.Daemons.Forking qualified as Daemons
+import Atelier.Effects.Daemons.Process qualified as Daemons
 import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Handles qualified as Handles
 import Data.ByteString.Lazy qualified as BSL

@@ -1,13 +1,12 @@
 module Tricorder.CLI.App.Daemon (run) where
 
 import Atelier.Effects.Console (Console)
-import Atelier.Effects.Daemons.Forking (Daemons)
+import Atelier.Effects.Daemons.Process (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Input (Input, input)
 import Atelier.Effects.Timeout (Timeout)
-import Effectful (IOE)
 import Effectful.FileSystem (FileSystem)
 import Effectful.Reader.Static (Reader)
 import Tricorder.API.Daemon.Command (Command (..))
@@ -33,7 +32,6 @@ run
        , Env :> es
        , FileSystem :> es
        , Handles :> es
-       , IOE :> es
        , Input DaemonInfo :> es
        , Reader LogPath :> es
        , Reader PidFile :> es
@@ -73,3 +71,6 @@ run = \case
     Info format -> do
         daemonInfo <- input
         showDaemonInfo format daemonInfo
+    Run ->
+        -- Should be handled in Tricorder.CLI.Main
+        pure ()

@@ -1,12 +1,12 @@
 module Tricorder.CLI.App.Test (run) where
 
 import Atelier.Effects.Console (Console)
-import Atelier.Effects.Daemons.Forking (Daemons)
+import Atelier.Effects.Daemons.PidFile (PidFile)
+import Atelier.Effects.Daemons.Process (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Exit (Exit)
 import Atelier.Effects.Handles (Handles)
-import Effectful (IOE)
 import Effectful.FileSystem (FileSystem)
 import Effectful.Reader.Static (Reader)
 import Tricorder.API.IfBuildIsPending (IfBuildIsPending (..))
@@ -23,7 +23,6 @@ import Tricorder.API.IfDaemonIsStopped qualified as IfDaemonIsStopped
 import Tricorder.API.Test.SuiteView.Schema qualified as SuiteView.Schema
 
 import Tricorder.Runtime.LogPath (LogPath)
-import Tricorder.Runtime.PidFile (PidFile)
 import Tricorder.Runtime.SocketPath (SocketPath (..))
 import Tricorder.Socket.Client (queryStatus, queryStatusWait)
 import Tricorder.Socket.UnixSocket (UnixSocket)
@@ -44,7 +43,6 @@ run
        , Exit :> es
        , FileSystem :> es
        , Handles :> es
-       , IOE :> es
        , Reader LogPath :> es
        , Reader PidFile :> es
        , Reader SocketPath :> es
@@ -71,7 +69,6 @@ showSuites
        , Env :> es
        , FileSystem :> es
        , Handles :> es
-       , IOE :> es
        , Reader LogPath :> es
        , Reader PidFile :> es
        , Reader SocketPath :> es
@@ -131,7 +128,6 @@ ensureDaemonRunning
        , Delay :> es
        , Env :> es
        , FileSystem :> es
-       , IOE :> es
        , Reader LogPath :> es
        , Reader PidFile :> es
        , Reader SocketPath :> es
@@ -153,9 +149,7 @@ ensureDaemonIsRunning
        , Delay :> es
        , Env :> es
        , FileSystem :> es
-       , IOE :> es
        , Reader LogPath :> es
-       , Reader PidFile :> es
        , Reader SocketPath :> es
        , UnixSocket :> es
        )

@@ -4,4 +4,4 @@ import Tricorder.Daemon.Main qualified as Daemon
 
 
 main :: IO ()
-main = Daemon.main
+main = Daemon.mainIO
