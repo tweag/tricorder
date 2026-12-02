@@ -10,7 +10,6 @@ import Test.Tasty.HUnit (testCase, (@?=))
 import Data.Aeson.Key qualified as Key
 
 import Atelier.Types.JSON.Cased (Cased (..), Casing (..), KnownCasing (..), applyCasing)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 
 
@@ -35,8 +34,8 @@ data Settings = Settings
     , dryRun :: Bool
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via Cased 'PascalCase Settings
-    deriving (FromJSON) via WithDefaults (Cased 'PascalCase Settings)
+    deriving (ToJSON) via Cased 'Pascal Settings
+    deriving (FromJSON) via WithDefaults (Cased 'Pascal Settings)
 
 
 instance Default Settings where
@@ -50,7 +49,6 @@ test_Cased =
         [ testGroup "applyCasing" testApplyCasing
         , testGroup "encoding" testEncoding
         , testGroup "round trip" testRoundTrip
-        , testGroup "QuietSnake compatibility" testQuietSnake
         , testGroup "WithDefaults" testWithDefaults
         ]
 
@@ -59,7 +57,7 @@ testWithDefaults :: [TestTree]
 testWithDefaults =
     [ testCase "wrapping Cased directly fills missing fields" do
         getCased . getWithDefaults
-            <$> eitherDecode @(WithDefaults (Cased 'KebabCase Fixture)) "{\"max-retries\": 7}"
+            <$> eitherDecode @(WithDefaults (Cased 'Kebab Fixture)) "{\"max-retries\": 7}"
             @?= Right def {maxRetries = 7}
     , testCase "deriving via fills missing fields" do
         eitherDecode @Settings "{\"Retries\": 7}"
@@ -84,7 +82,7 @@ testApplyCasing =
     , casingCase "DryRun" "dryRun" "DryRun" "dry_run" "DRY_RUN" "dry-run"
     , casingCase "x" "x" "X" "x" "X" "x"
     , casingCase "fooBar_baz" "fooBarBaz" "FooBarBaz" "foo_bar_baz" "FOO_BAR_BAZ" "foo-bar-baz"
-    , casingCase "_foo" "foo" "Foo" "_foo" "FOO" "foo"
+    , casingCase "_foo" "foo" "Foo" "foo" "FOO" "foo"
     ]
   where
     casingCase input camel pascal snake screaming kebab =
@@ -95,31 +93,32 @@ testApplyCasing =
 
 testEncoding :: [TestTree]
 testEncoding =
-    [ testCase "CamelCase" do
-        toJSON (Cased @'CamelCase fixture) @?= fixtureJson "maxRetries" "httpUrl" "ipv4Address"
-        toJSON (Cased @'CamelCase DryRun) @?= "dryRun"
-    , testCase "PascalCase" do
-        toJSON (Cased @'PascalCase fixture) @?= fixtureJson "MaxRetries" "HttpUrl" "Ipv4Address"
-        toJSON (Cased @'PascalCase DryRun) @?= "DryRun"
-    , testCase "QuietSnakeCase" do
-        toJSON (Cased @'QuietSnakeCase fixture) @?= fixtureJson "max_retries" "http_url" "ipv4_address"
-        toJSON (Cased @'QuietSnakeCase DryRun) @?= "dry_run"
-    , testCase "ScreamingSnakeCase" do
-        toJSON (Cased @'ScreamingSnakeCase fixture) @?= fixtureJson "MAX_RETRIES" "HTTP_URL" "IPV4_ADDRESS"
-        toJSON (Cased @'ScreamingSnakeCase DryRun) @?= "DRY_RUN"
-    , testCase "KebabCase" do
-        toJSON (Cased @'KebabCase fixture) @?= fixtureJson "max-retries" "http-url" "ipv4-address"
-        toJSON (Cased @'KebabCase DryRun) @?= "dry-run"
+    [ testCase "Camel" do
+        toJSON (Cased @'Camel fixture) @?= fixtureJson "maxRetries" "httpUrl" "ipv4Address"
+        toJSON (Cased @'Camel DryRun) @?= "dryRun"
+    , testCase "Pascal" do
+        toJSON (Cased @'Pascal fixture) @?= fixtureJson "MaxRetries" "HttpUrl" "Ipv4Address"
+        toJSON (Cased @'Pascal DryRun) @?= "DryRun"
+    , testCase "QuietSnake" do
+        toJSON (Cased @'QuietSnake fixture) @?= fixtureJson "max_retries" "http_url" "ipv4_address"
+        toJSON (Cased @'QuietSnake DryRun) @?= "dry_run"
+        toJSON (Cased @'QuietSnake FullRun) @?= "full_run"
+    , testCase "ScreamingSnake" do
+        toJSON (Cased @'ScreamingSnake fixture) @?= fixtureJson "MAX_RETRIES" "HTTP_URL" "IPV4_ADDRESS"
+        toJSON (Cased @'ScreamingSnake DryRun) @?= "DRY_RUN"
+    , testCase "Kebab" do
+        toJSON (Cased @'Kebab fixture) @?= fixtureJson "max-retries" "http-url" "ipv4-address"
+        toJSON (Cased @'Kebab DryRun) @?= "dry-run"
     ]
 
 
 testRoundTrip :: [TestTree]
 testRoundTrip =
-    [ roundTrip @'CamelCase
-    , roundTrip @'PascalCase
-    , roundTrip @'QuietSnakeCase
-    , roundTrip @'ScreamingSnakeCase
-    , roundTrip @'KebabCase
+    [ roundTrip @'Camel
+    , roundTrip @'Pascal
+    , roundTrip @'QuietSnake
+    , roundTrip @'ScreamingSnake
+    , roundTrip @'Kebab
     ]
   where
     roundTrip :: forall c. (KnownCasing c) => TestTree
@@ -127,14 +126,6 @@ testRoundTrip =
         testCase (show (casingVal @c)) do
             getCased <$> eitherDecode @(Cased c Fixture) (encode (Cased @c fixture))
                 @?= Right fixture
-
-
-testQuietSnake :: [TestTree]
-testQuietSnake =
-    [ testCase "QuietSnake encodes like Cased 'QuietSnakeCase" do
-        encode (QuietSnake fixture) @?= encode (Cased @'QuietSnakeCase fixture)
-        encode (QuietSnake FullRun) @?= encode (Cased @'QuietSnakeCase FullRun)
-    ]
 
 
 fixture :: Fixture

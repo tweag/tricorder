@@ -11,7 +11,7 @@
 -- @
 -- data Settings = Settings { maxRetries :: Int, dryRun :: Bool }
 --     deriving stock (Generic)
---     deriving (FromJSON, ToJSON) via (Cased 'KebabCase Settings)
+--     deriving (FromJSON, ToJSON) via (Cased 'Kebab Settings)
 -- @
 --
 -- This encodes @Settings 3 True@ as @{\"max-retries\": 3, \"dry-run\": true}@.
@@ -32,7 +32,6 @@ import Data.Aeson
     , Options (..)
     , ToJSON (..)
     , Zero
-    , camelTo2
     , defaultOptions
     , genericParseJSON
     , genericToJSON
@@ -46,16 +45,15 @@ import Text.Casing qualified as Casing
 -- | Casing conventions for JSON field names and constructor tags.
 data Casing
     = -- | @camelCase@
-      CamelCase
+      Camel
     | -- | @PascalCase@
-      PascalCase
-    | -- | @quiet_snake_case@, keeping any leading underscore (as in
-      -- "Atelier.Types.JSON.QuietSnake"); the other casings drop it.
-      QuietSnakeCase
+      Pascal
+    | -- | @quiet_snake_case@
+      QuietSnake
     | -- | @SCREAMING_SNAKE_CASE@
-      ScreamingSnakeCase
+      ScreamingSnake
     | -- | @kebab-case@
-      KebabCase
+      Kebab
     deriving stock (Bounded, Enum, Eq, Show)
 
 
@@ -80,19 +78,19 @@ class KnownCasing (c :: Casing) where
     casingVal :: Casing
 
 
-instance KnownCasing 'CamelCase where casingVal = CamelCase
+instance KnownCasing 'Camel where casingVal = Camel
 
 
-instance KnownCasing 'PascalCase where casingVal = PascalCase
+instance KnownCasing 'Pascal where casingVal = Pascal
 
 
-instance KnownCasing 'QuietSnakeCase where casingVal = QuietSnakeCase
+instance KnownCasing 'QuietSnake where casingVal = QuietSnake
 
 
-instance KnownCasing 'ScreamingSnakeCase where casingVal = ScreamingSnakeCase
+instance KnownCasing 'ScreamingSnake where casingVal = ScreamingSnake
 
 
-instance KnownCasing 'KebabCase where casingVal = KebabCase
+instance KnownCasing 'Kebab where casingVal = Kebab
 
 
 -- | Aeson 'Options' for the type-level casing @c@.
@@ -113,8 +111,8 @@ casingOptions casing =
 -- | Convert a Haskell identifier (camelCase or PascalCase) to the given casing.
 applyCasing :: Casing -> String -> String
 applyCasing = \case
-    CamelCase -> Casing.camel
-    PascalCase -> Casing.pascal
-    QuietSnakeCase -> camelTo2 '_'
-    ScreamingSnakeCase -> Casing.screamingSnake
-    KebabCase -> Casing.kebab
+    Camel -> Casing.camel
+    Pascal -> Casing.pascal
+    QuietSnake -> Casing.quietSnake
+    ScreamingSnake -> Casing.screamingSnake
+    Kebab -> Casing.kebab
