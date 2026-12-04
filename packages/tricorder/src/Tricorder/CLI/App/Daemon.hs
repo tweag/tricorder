@@ -1,11 +1,11 @@
 module Tricorder.CLI.App.Daemon (run) where
 
 import Atelier.Effects.Console (Console)
+import Atelier.Effects.Daemons.Forking (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Input (Input, input)
-import Atelier.Effects.Posix.Daemons (Daemons)
 import Atelier.Effects.Timeout (Timeout)
 import Effectful (IOE)
 import Effectful.FileSystem (FileSystem)

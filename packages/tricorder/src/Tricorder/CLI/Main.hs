@@ -12,6 +12,7 @@ import Atelier.Effects.Arguments qualified as Arguments
 import Atelier.Effects.Clock qualified as Clock
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.Effects.Console qualified as Console
+import Atelier.Effects.Daemons.Forking qualified as Daemon
 import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Env qualified as Env
 import Atelier.Effects.Exit qualified as Exit
@@ -20,7 +21,6 @@ import Atelier.Effects.Handles qualified as Handles
 import Atelier.Effects.Input qualified as Input
 import Atelier.Effects.Log qualified as Log
 import Atelier.Effects.Log.Severity qualified as Log.Severity
-import Atelier.Effects.Posix.Daemons qualified as Daemons
 import Atelier.Effects.Timeout qualified as Timeout
 import Effectful.Environment qualified as Environment
 import Effectful.FileSystem qualified as FileSystem
@@ -84,7 +84,7 @@ main =
         . LoadedConfig.asNestedInput @"keybindings" @Keys.Config
         . Input.map (either @_ @Keys.Config (const def) id)
         . Input.toReader @Keys.Config
-        . Daemons.run
+        . Daemon.run
         . UnixSocket.runIO
         . StackProject.inputWithCache
         . inputCabalFiles

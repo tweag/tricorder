@@ -1,11 +1,11 @@
 module Tricorder.CLI.App.Test (run) where
 
 import Atelier.Effects.Console (Console)
+import Atelier.Effects.Daemons.Forking (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Exit (Exit)
 import Atelier.Effects.Handles (Handles)
-import Atelier.Effects.Posix.Daemons (Daemons, PidFile)
 import Effectful (IOE)
 import Effectful.FileSystem (FileSystem)
 import Effectful.Reader.Static (Reader)
@@ -23,6 +23,7 @@ import Tricorder.API.IfDaemonIsStopped qualified as IfDaemonIsStopped
 import Tricorder.API.Test.SuiteView.Schema qualified as SuiteView.Schema
 
 import Tricorder.Runtime.LogPath (LogPath)
+import Tricorder.Runtime.PidFile (PidFile)
 import Tricorder.Runtime.SocketPath (SocketPath (..))
 import Tricorder.Socket.Client (queryStatus, queryStatusWait)
 import Tricorder.Socket.UnixSocket (UnixSocket)

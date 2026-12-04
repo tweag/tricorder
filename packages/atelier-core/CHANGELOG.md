@@ -15,6 +15,14 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
   `SCREAMING_SNAKE_CASE` or `kebab-case`. Non-breaking.
 - `Atelier.Effects.Process.Group`: `Effectful.Process` operations for working
   with process groups in a structured manner.
+- `Atelier.Effects.Daemons.Process`: effect to start daemons as separate
+  processes instead of forking from the running program.
+- `Atelier.Effects.Daemons.Forking`: contains the forking `Daemon` effect from
+  `Atelier.Effects.Posix.Daemons`.
+- `Atelier.Effects.Daemons.PidFile`: contains the `PidFile` type from
+  `Atelier.Effects.Posix.Daemons`.
+
+### Changed
 
 ### Deprecated
 
@@ -22,6 +30,8 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
   `typed-process` into `Eff` and adding some structured operations for working
   with process groups. Use `Atelier.Effects.Process.Group` and the
   `atelier-typed-process` package's `Atelier.Process.Typed` instead.
+- `Atelier.Effects.Posix.Daemons`: use `Atelier.Effects.Daemons.Forking` and
+  `Atelier.Effects.Daemons.PidFile` instead.
 
 ## [1.2.0.0] - 2026-11-24
 

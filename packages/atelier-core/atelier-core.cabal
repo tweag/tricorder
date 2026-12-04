@@ -43,6 +43,9 @@ library
       Atelier.Effects.Clock
       Atelier.Effects.Conc
       Atelier.Effects.Console
+      Atelier.Effects.Daemons.Forking
+      Atelier.Effects.Daemons.PidFile
+      Atelier.Effects.Daemons.Process
       Atelier.Effects.Debounce
       Atelier.Effects.Delay
       Atelier.Effects.Env
