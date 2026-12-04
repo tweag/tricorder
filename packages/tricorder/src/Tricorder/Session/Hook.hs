@@ -5,14 +5,15 @@ module Tricorder.Session.Hook
 where
 
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process (Process)
 import Data.Aeson (FromJSON, ToJSON)
 import Effectful.Exception (trySync)
+import Effectful.Process (Process)
 import Effectful.Reader.Static (Reader)
 import System.Exit (ExitCode (..))
 
 import Atelier.Effects.Log qualified as Log
-import Atelier.Effects.Process qualified as Process
+import Atelier.FileSystem.Path qualified as Path
+import Atelier.Process.Typed qualified as Process.Typed
 import Data.Text qualified as T
 import Effectful.Reader.Static qualified as Reader
 
@@ -30,9 +31,9 @@ run (Hook hook) = do
     Log.debug $ "Running hook: " <> hook
     res <-
         trySync
-            $ Process.readProcess
-            $ Process.setWorkingDir root
-            $ Process.shell
+            $ Process.Typed.readProcess
+            $ Process.Typed.setWorkingDir (Path.toFilePath root)
+            $ Process.Typed.shell
             $ toString hook
     case res of
         Left err ->

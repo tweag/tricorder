@@ -21,12 +21,13 @@ import Atelier.Effects.FileWatcher qualified as FileWatcher
 import Atelier.Effects.Handles qualified as Handles
 import Atelier.Effects.Input qualified as Input
 import Atelier.Effects.Log qualified as Log
-import Atelier.Effects.Process qualified as Process
 import Atelier.Effects.PubSub qualified as PubSub
 import Atelier.Effects.PubSub.Pub qualified as Pub
 import Atelier.Effects.PubSub.Sub qualified as Sub
 import Atelier.Effects.Timeout qualified as Timeout
+import Effectful.Environment qualified as Environment
 import Effectful.FileSystem qualified as FileSystem
+import Effectful.Process qualified as Process
 import Effectful.Reader.Static qualified as Reader
 import Effectful.State.Static.Shared qualified as State
 
@@ -83,6 +84,8 @@ run =
         . Arguments.runIO
         . runConcurrent
         . FileSystem.runFileSystem
+        . Process.runProcess
+        . Environment.runEnvironment
         . Conc.runIO
         . Clock.runIO
         . Delay.runIO
@@ -105,7 +108,6 @@ run =
         . Chan.run
         . StackProject.inputWithCache
         . inputCabalFiles
-        . Process.run
         . runGhcPkgIO
         . Handles.run
         . UnixSocket.runIO

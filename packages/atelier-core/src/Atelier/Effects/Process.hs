@@ -11,6 +11,7 @@
 -- process in its own group and guarantees the /whole group/ is torn down on
 -- exit. Callers never manage pids or process groups themselves.
 module Atelier.Effects.Process
+    {-# DEPRECATED "Use 'Atelier.System.Typed' from @atelier-typed-process@ instead." #-}
     ( -- * Effect
       Process
 

@@ -10,11 +10,12 @@ import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Input (Input)
 import Atelier.Effects.Log (Log)
 import Atelier.Effects.Posix.Daemons (Daemons)
-import Atelier.Effects.Process (Process)
 import Atelier.Effects.Timeout (Timeout)
 import Effectful (IOE)
 import Effectful.Concurrent (Concurrent)
+import Effectful.Environment (Environment)
 import Effectful.FileSystem (FileSystem)
+import Effectful.Process (Process)
 import Effectful.Provider (Provider_)
 import Effectful.Reader.Static (Reader)
 import Tricorder.API.Command
@@ -61,6 +62,7 @@ run
        , Daemons :> es
        , Delay :> es
        , Env :> es
+       , Environment :> es
        , Exit :> es
        , FileSystem :> es
        , GhcPkg :> es

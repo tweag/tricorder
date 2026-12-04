@@ -19,18 +19,6 @@ where
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process
-    ( Process
-    , createPipe
-    , getStderr
-    , getStdin
-    , getStdout
-    , setStderr
-    , setStdin
-    , setStdout
-    , setWorkingDir
-    , shell
-    )
 import Atelier.Effects.Timeout (Timeout)
 import Control.Concurrent.STM (modifyTVar')
 import Control.Exception (throwIO)
@@ -41,6 +29,7 @@ import Effectful.Concurrent (Concurrent)
 import Effectful.Concurrent.STM (atomically, newTVarIO, readTVarIO)
 import Effectful.Dispatch.Dynamic (interpretWith, localUnlift, reinterpret_)
 import Effectful.Exception (trySync)
+import Effectful.Process (Process)
 import Effectful.Reader.Static (Reader, ask)
 import Effectful.State.Static.Shared (State, evalState, get, put)
 import Effectful.TH (makeEffect)
@@ -48,8 +37,10 @@ import System.Exit (ExitCode (..))
 
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.Effects.Handles qualified as Handles
-import Atelier.Effects.Process qualified as Process
+import Atelier.Effects.Process.Group qualified as Process.Group
 import Atelier.Effects.Timeout qualified as Timeout
+import Atelier.FileSystem.Path qualified as Path
+import Atelier.Process.Typed qualified as Process.Typed
 import Atelier.Time qualified as Time
 import Data.List qualified as List
 import Data.Text qualified as T
@@ -123,11 +114,11 @@ runTestSuiteWithStdout session onProgress cmd = do
     -- Lines from both streams, in the order they arrived.
     outputVar <- newTVarIO (mempty :: Seq Text)
     let processConfig =
-            setStdin createPipe
-                $ setStdout createPipe
-                $ setStderr createPipe
-                $ setWorkingDir projectRoot
-                $ shell
+            Process.Typed.setStdin Process.Typed.createPipe
+                $ Process.Typed.setStdout Process.Typed.createPipe
+                $ Process.Typed.setStderr Process.Typed.createPipe
+                $ Process.Typed.setWorkingDir (Path.toFilePath projectRoot)
+                $ Process.Typed.shell
                 $ toString cmd.getRenderedCommand
 
         drain h =
@@ -139,16 +130,16 @@ runTestSuiteWithStdout session onProgress cmd = do
 
         runToCompletion p = do
             -- The suite gets no input; close stdin so it sees EOF if it reads.
-            Handles.hClose (getStdin p)
+            Handles.hClose (Process.Typed.getStdin p)
             Conc.scoped do
-                stdoutThread <- Conc.fork $ drain (getStdout p)
-                stderrThread <- Conc.fork $ drain (getStderr p)
+                stdoutThread <- Conc.fork $ drain (Process.Typed.getStdout p)
+                stderrThread <- Conc.fork $ drain (Process.Typed.getStderr p)
                 Conc.await stdoutThread
                 Conc.await stderrThread
-            Process.waitExitCode p
+            Process.Typed.waitExitCode p
 
     result <- trySync
-        $ Process.withProcessGroup processConfig \p ->
+        $ Process.Group.withTerm processConfig \p ->
             case Time.convertUnit @_ @Second session.options.timeout.getAsRawUnit of
                 secs | secs <= 0 -> Right <$> runToCompletion p
                 secs -> maybeToRight secs <$> Timeout.with secs (runToCompletion p)

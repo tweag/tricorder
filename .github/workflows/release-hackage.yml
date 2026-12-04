@@ -27,6 +27,7 @@ jobs:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
       - checks
+      - atelier-typed-process
     secrets: inherit
     with:
       package-name: atelier-core
