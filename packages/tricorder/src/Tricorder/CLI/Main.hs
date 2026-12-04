@@ -12,7 +12,7 @@ import Atelier.Effects.Arguments qualified as Arguments
 import Atelier.Effects.Clock qualified as Clock
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.Effects.Console qualified as Console
-import Atelier.Effects.Daemons.Forking qualified as Daemon
+import Atelier.Effects.Daemons.Process qualified as Daemons
 import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Env qualified as Env
 import Atelier.Effects.Exit qualified as Exit
@@ -25,6 +25,9 @@ import Atelier.Effects.Timeout qualified as Timeout
 import Effectful.Environment qualified as Environment
 import Effectful.FileSystem qualified as FileSystem
 import Effectful.Process qualified as Process
+import Effectful.Reader.Static qualified as Reader
+import Tricorder.API.Command qualified as API.Command
+import Tricorder.API.Daemon.Command qualified as API.Daemon.Command
 
 import Tricorder.CLI.UI.Brick (runBrick)
 import Tricorder.CLI.UI.BrickChan (runBrickChan)
@@ -36,6 +39,7 @@ import Tricorder.CLI.Arguments qualified as CLI.Arguments
 import Tricorder.CLI.UI.Keys qualified as Keys
 import Tricorder.Config.LoadedConfig qualified as LoadedConfig
 import Tricorder.Daemon.DaemonInfo qualified as DaemonInfo
+import Tricorder.Daemon.Main qualified as Daemon.Main
 import Tricorder.Runtime.Cache qualified as Runtime.Cache
 import Tricorder.Runtime.Directory qualified as Runtime.Directory
 import Tricorder.Runtime.LogPath qualified as Runtime.LogPath
@@ -52,57 +56,60 @@ import Tricorder.SourceLookup.PackageStore qualified as PackageStore
 
 
 main :: IO ()
-main =
-    runEff
-        . Arguments.runIO
-        . CLI.Arguments.reader
-        . Timeout.run
-        . runConcurrent
-        . Process.runProcess
-        . Environment.runEnvironment
-        . Conc.runIO
-        . runBrickChan
-        . runBrick
-        . Console.runIO
-        . runProvider_ @Console @Console.Output Console.runOut
-        . Exit.runIO
-        . Clock.runIO
-        . Delay.runIO
-        . Handles.run
-        . FileSystem.runFileSystem
-        . Glob.runIO
-        . Env.runIO
-        . Runtime.ProjectRoot.asReader
-        . Runtime.ProjectHash.asReader
-        . Runtime.Cache.asReader
-        . Log.runToHandle stderr Log.Severity.INFO
-        . Runtime.Directory.asReader
-        . Runtime.PidFile.asReader
-        . Runtime.SocketPath.asReader
-        . Runtime.LogPath.asReader
-        . LoadedConfig.asInput
-        . LoadedConfig.asNestedInput @"keybindings" @Keys.Config
-        . Input.map (either @_ @Keys.Config (const def) id)
-        . Input.toReader @Keys.Config
-        . Daemon.run
-        . UnixSocket.runIO
-        . StackProject.inputWithCache
-        . inputCabalFiles
-        . Tricorder.Config.asInput
-        $ do
-            Session.load >>= \case
-                Left err -> do
-                    provideWith_ @Console Console.Stderr
-                        $ Console.putTextLn
-                        $ "Failed to load session: " <> err
-                    Exit.failure
-                Right session ->
-                    Input.withConst session
-                        . Input.withEff (Session.buildSession <$> Input.input)
-                        . GhcPkg.runGhcPkgIO
-                        . PackageStore.run
-                        . Hackage.run
-                        . DaemonInfo.asInput
-                        $ do
-                            installTerminationHandler
-                            App.run
+main = runEff . Arguments.runIO . CLI.Arguments.reader $ do
+    args <- Reader.ask
+    case args of
+        API.Command.Daemon API.Daemon.Command.Run -> Daemon.Main.main
+        _ -> cli
+  where
+    cli =
+        Timeout.run
+            . runConcurrent
+            . Process.runProcess
+            . Environment.runEnvironment
+            . Conc.runIO
+            . runBrickChan
+            . runBrick
+            . Console.runIO
+            . runProvider_ @Console @Console.Output Console.runOut
+            . Exit.runIO
+            . Clock.runIO
+            . Delay.runIO
+            . Handles.run
+            . FileSystem.runFileSystem
+            . Glob.runIO
+            . Env.runIO
+            . Runtime.ProjectRoot.asReader
+            . Runtime.ProjectHash.asReader
+            . Runtime.Cache.asReader
+            . Log.runToHandle stderr Log.Severity.INFO
+            . Runtime.Directory.asReader
+            . Runtime.PidFile.asReader
+            . Runtime.SocketPath.asReader
+            . Runtime.LogPath.asReader
+            . LoadedConfig.asInput
+            . LoadedConfig.asNestedInput @"keybindings" @Keys.Config
+            . Input.map (either @_ @Keys.Config (const def) id)
+            . Input.toReader @Keys.Config
+            . Daemons.run
+            . UnixSocket.runIO
+            . StackProject.inputWithCache
+            . inputCabalFiles
+            . Tricorder.Config.asInput
+            $ do
+                Session.load >>= \case
+                    Left err -> do
+                        provideWith_ @Console Console.Stderr
+                            $ Console.putTextLn
+                            $ "Failed to load session: " <> err
+                        Exit.failure
+                    Right session ->
+                        Input.withConst session
+                            . Input.withEff (Session.buildSession <$> Input.input)
+                            . GhcPkg.runGhcPkgIO
+                            . PackageStore.run
+                            . Hackage.run
+                            . DaemonInfo.asInput
+                            $ do
+                                installTerminationHandler
+                                App.run

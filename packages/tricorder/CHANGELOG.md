@@ -7,10 +7,20 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The daemon is now started as a separate process instead of forked off from
+  the running CLI process.
+
 ### Fixed
 
 - The build session now honors `session.build.ghci` startup and shutdown
   timeouts and extra setup commands. This is a non-breaking fix. (Thanks @michael-xavier-well)
+- On MacOS, `tricorder ui` and other commands that start the daemon no longer
+  fail with "Lost contact with the daemon" unless
+  `OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES` is set. The daemon is now started by
+  re-executing `tricorder` (as the internal `daemon run` command) instead of
+  forking it.
 
 ## [1.1.1.0] - 2026-11-23
 

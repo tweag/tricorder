@@ -3,7 +3,7 @@ module Tricorder.CLI.App (run) where
 import Atelier.Effects.Clock (Clock)
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Console (Console)
-import Atelier.Effects.Daemons.Forking (Daemons)
+import Atelier.Effects.Daemons.Process (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Exit (Exit)
@@ -11,7 +11,6 @@ import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Input (Input)
 import Atelier.Effects.Log (Log)
 import Atelier.Effects.Timeout (Timeout)
-import Effectful (IOE)
 import Effectful.Concurrent (Concurrent)
 import Effectful.Environment (Environment)
 import Effectful.FileSystem (FileSystem)
@@ -68,7 +67,6 @@ run
        , GhcPkg :> es
        , Hackage :> es
        , Handles :> es
-       , IOE :> es
        , Input (Set CabalFile) :> es
        , Input Build.Session :> es
        , Input DaemonInfo :> es

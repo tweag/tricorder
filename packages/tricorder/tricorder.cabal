@@ -103,6 +103,7 @@ library tricorder-internal
       Tricorder.Daemon.Hpack.Effect
       Tricorder.Daemon.IdleTimer
       Tricorder.Daemon.Main
+      Tricorder.Daemon.PidFileLock
       Tricorder.Daemon.TestRunner
       Tricorder.Daemon.Watch
       Tricorder.Logging.Severity.Config
@@ -218,6 +219,7 @@ library tricorder-internal
     , time >=1.12 && <1.17
     , time-units ==1.0.*
     , tricorder-types ==1.2.*
+    , unix ==2.8.*
     , vty >=6.5 && <6.8
     , vty-crossplatform ==0.5.*
     , yaml ==0.11.*

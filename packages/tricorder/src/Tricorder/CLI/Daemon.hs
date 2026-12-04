@@ -6,13 +6,12 @@ module Tricorder.CLI.Daemon
     )
 where
 
-import Atelier.Effects.Daemons.Forking (Daemons)
+import Atelier.Effects.Daemons.Process (Daemons)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Env (Env)
 import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Timeout (Timeout)
 import Atelier.Time (Millisecond, Second)
-import Effectful (IOE)
 import Effectful.Exception (trySync)
 import Effectful.FileSystem (FileSystem)
 import Effectful.NonDet (OnEmptyPolicy (..), emptyEff, runNonDet)
@@ -21,38 +20,46 @@ import Effectful.Writer.Static.Local (runWriter, tell)
 import Tricorder.API.IfThereArePendingQueries (IfThereArePendingQueries)
 import Prelude hiding (force)
 
-import Atelier.Effects.Daemons.Forking qualified as Daemons
+import Atelier.Effects.Daemons.Process qualified as Daemons
 import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Env qualified as Env
 import Atelier.Effects.Timeout qualified as Timeout
 import Atelier.FileSystem.File qualified as File
 import Atelier.FileSystem.Path qualified as Path
 import Effectful.Reader.Static qualified as Reader
+import Tricorder.API.Command qualified as API.Command
+import Tricorder.API.Daemon.Command qualified as API.Daemon
 import Tricorder.API.IfThereArePendingQueries qualified as IfThereArePendingQueries
 
 import Tricorder.Runtime.LogPath (LogPath (..))
-import Tricorder.Runtime.PidFile (PidFile)
+import Tricorder.Runtime.PidFile (PidFile (..))
 import Tricorder.Runtime.SocketPath (SocketPath (..))
 import Tricorder.Socket.Client (isDaemonReady, isDaemonRunning, requestShutdown)
 import Tricorder.Socket.UnixSocket (UnixSocket)
 
-import Tricorder.Daemon.Main qualified as Daemon.Main
+import Tricorder.Daemon.PidFileLock qualified as PidFileLock
 
 
+-- | Start the daemon as a new, detached process.
+--
+-- We re-execute ourselves with @daemon run@ rather than forking: forking a
+-- multi-threaded process crashes the child on macOS as soon as it touches
+-- Objective-C. The new process gets its own session, reads nothing from
+-- stdin, and appends its output to the log file. It claims the PID file
+-- itself, so callers should poll with 'waitForDaemon' for readiness.
 startDaemon
     :: ( Daemons :> es
        , Env :> es
        , FileSystem :> es
-       , IOE :> es
        , Reader LogPath :> es
-       , Reader PidFile :> es
        )
     => Eff es ()
 startDaemon = do
-    pidFile <- Reader.ask
     LogPath logPath <- Reader.ask
     truncateLog logPath
-    Daemons.daemonizeTo (Just logPath) pidFile $ liftIO Daemon.Main.run
+    Daemons.daemonizeTo (Just logPath)
+        $ API.Command.toArgs
+        $ API.Command.Daemon API.Daemon.Run
 
 
 -- | Attempts to stop the daemon in progressively more forceful ways.
@@ -61,6 +68,7 @@ startDaemon = do
 stopDaemon
     :: ( Daemons :> es
        , Delay :> es
+       , FileSystem :> es
        , Handles :> es
        , Reader PidFile :> es
        , Reader SocketPath :> es
@@ -88,8 +96,7 @@ stopDaemon force = do
         timeout1second (requestShutdown force sockPath) >>= \_ -> do
             didStop <- fmap isJust $ Timeout.with timeoutDelay $ waitForStop pidFile
             if didStop
-                then
-                    pure "Daemon stopped."
+                then pure "Daemon stopped."
                 else do
                     tell ["Daemon did not stop as requested."]
                     emptyEff
@@ -103,9 +110,9 @@ stopDaemon force = do
 
     timeout1second = fmap (join . fmap rightToMaybe) . Timeout.with (1 :: Second)
 
-    waitForStop :: forall es'. (Daemons :> es', Delay :> es') => PidFile -> Eff es' ()
+    waitForStop :: forall es'. (Delay :> es', FileSystem :> es') => PidFile -> Eff es' ()
     waitForStop pidFile = fix \rec -> do
-        running <- Daemons.isRunning pidFile
+        running <- PidFileLock.isLocked pidFile
         if running
             then do
                 Delay.wait (500 :: Millisecond)
@@ -124,7 +131,6 @@ restartDaemon
        , Env :> es
        , FileSystem :> es
        , Handles :> es
-       , IOE :> es
        , Reader LogPath :> es
        , Reader PidFile :> es
        , Reader SocketPath :> es

@@ -24,10 +24,14 @@ module Atelier.Effects.Process
     , setStdout
     , setStderr
     , setWorkingDir
+    , setNewSession
+    , setCloseFds
     , createPipe
     , getStdin
     , getStdout
     , getStderr
+    , useHandleClose
+    , nullStream
 
       -- * Operations
     , readProcessStdout
@@ -55,12 +59,16 @@ import System.Process (Pid, getPid, interruptProcessGroupOf)
 import System.Process.Typed
     ( ProcessConfig
     , createPipe
+    , nullStream
     , proc
+    , setCloseFds
     , setCreateGroup
+    , setNewSession
     , setStderr
     , setStdin
     , setStdout
     , shell
+    , useHandleClose
     )
 
 import System.Environment qualified as Env

@@ -12,6 +12,7 @@ data Command
     | Stop IfThereArePendingQueries
     | Restart IfThereArePendingQueries
     | Info OutputFormat
+    | Run
 
 
 toArgs :: Command -> [String]
@@ -20,3 +21,4 @@ toArgs = \case
     Stop force' -> "stop" : IfThereArePendingQueries.toArgs force'
     Restart force' -> "restart" : IfThereArePendingQueries.toArgs force'
     Info format -> "info" : OutputFormat.toArgs format
+    Run -> ["run"]
