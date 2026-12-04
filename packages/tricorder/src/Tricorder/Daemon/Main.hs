@@ -1,4 +1,4 @@
-module Tricorder.Daemon.Main (main) where
+module Tricorder.Daemon.Main (main, run) where
 
 import Atelier.Signal (installTerminationHandler)
 import Data.Default (def)
@@ -67,11 +67,20 @@ import Tricorder.Version qualified as Version
 import Tricorder.Waiters qualified as Waiters
 
 
+-- | Entry point of the standalone @tricorder-daemon@ executable. Parses its own
+-- command line before running the daemon.
 main :: IO ()
-main =
+main = do
+    runEff $ Arguments.runIO $ Daemon.Arguments.run pass
+    run
+
+
+-- | Run the daemon without parsing the command line. Used when the CLI forks
+-- the daemon in-process, where argv belongs to the CLI (e.g. @ui@).
+run :: IO ()
+run =
     runEff
         . Arguments.runIO
-        . Daemon.Arguments.run
         . runConcurrent
         . FileSystem.runFileSystem
         . Conc.runIO
