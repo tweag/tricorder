@@ -15,6 +15,14 @@ jobs:
     uses: ./.github/workflows/cache-main.yml
     secrets: inherit
 
+  release-hackage-atelier-typed-process:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+      - checks
+    secrets: inherit
+    with:
+      package-name: atelier-typed-process
+
   release-hackage-atelier-core:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
@@ -50,6 +58,7 @@ jobs:
       - release-hackage-atelier-core
       - release-hackage-atelier-prelude
       - release-hackage-tricorder-types
+      - release-hackage-atelier-typed-process
     if: ${{ !failure() && needs.checks.result == 'success' }}
     secrets: inherit
     with:
