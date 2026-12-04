@@ -4,7 +4,6 @@ import Atelier.Effects.Chan (Chan)
 import Atelier.Effects.Clock (Clock)
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process (Process)
 import Atelier.Effects.PubSub.Pub (Pub)
 import Atelier.Effects.PubSub.Sub (Sub)
 import Effectful.Concurrent.STM
@@ -17,6 +16,7 @@ import Effectful.Concurrent.STM
     , readTVar
     , retry
     )
+import Effectful.Process (Process)
 import Effectful.Reader.Static (Reader)
 import Effectful.State.Static.Shared (State)
 import Relude.Extra.Tuple (dup)

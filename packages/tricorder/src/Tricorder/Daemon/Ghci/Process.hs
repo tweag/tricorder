@@ -18,18 +18,6 @@ where
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Handles (BufferMode (..), Handle, Handles)
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process
-    ( RunningProcess
-    , createPipe
-    , getStderr
-    , getStdin
-    , getStdout
-    , setStderr
-    , setStdin
-    , setStdout
-    , setWorkingDir
-    , shell
-    )
 import Atelier.Effects.Timeout (Timeout)
 import Atelier.Time (AsRawUnit (..))
 import Control.Concurrent.STM (TVar, modifyTVar', readTVar, retry, writeTVar)
@@ -42,11 +30,12 @@ import Effectful.Exception (finally, throwIO, trySync)
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.Effects.Handles qualified as Handles
 import Atelier.Effects.Log qualified as Log
-import Atelier.Effects.Process qualified as Atelier
-import Atelier.Effects.Process qualified as Process
+import Atelier.Effects.Process.Group qualified as Process.Group
 import Atelier.Effects.Timeout qualified as Timeout
 import Atelier.FileSystem.Path qualified as Path
+import Atelier.Process.Typed qualified as Process.Typed
 import Data.Text qualified as T
+import Effectful.Process qualified as Eff
 
 import Tricorder.Daemon.Ghci.Config (Config (..))
 import Tricorder.Daemon.Ghci.LoadResult (LoadResult (..))
@@ -68,7 +57,7 @@ data Process = Process
     { stdin :: Handle
     , stdout :: Handle
     , stderr :: Handle
-    , handle :: RunningProcess Handle Handle Handle
+    , handle :: Process.Typed.Process Handle Handle Handle
     , stateVar :: TVar Session.State
     }
 
@@ -112,7 +101,7 @@ setupProcess
        , Timeout :> es
        )
     => Config
-    -> RunningProcess Handle Handle Handle
+    -> Process.Typed.Process Handle Handle Handle
     -> (Loading -> Eff es ())
     -- ^ Called as each @[N of M] Compiling …@ line is streamed during the
     -- initial-build drain, so the UI can update the progress bar live
@@ -124,9 +113,9 @@ setupProcess
     -- and recompilation) is still in progress.
     -> Eff es (Process, [Text])
 setupProcess config p onProgress onReady = do
-    let inp = getStdin p
-        out = getStdout p
-        err = getStderr p
+    let inp = Process.Typed.getStdin p
+        out = Process.Typed.getStdout p
+        err = Process.Typed.getStderr p
     Handles.hSetBuffering inp LineBuffering
     Handles.hSetBuffering out LineBuffering
     Handles.hSetBuffering err LineBuffering
@@ -187,7 +176,7 @@ setupProcess config p onProgress onReady = do
 -- action receives the process handle and the output captured during startup.
 -- See 'setupProcess' for the @onProgress@ and @onReady@ callbacks.
 with
-    :: (Atelier.Process :> es, Conc :> es, Concurrent :> es, Handles :> es, Log :> es, Timeout :> es)
+    :: (Conc :> es, Concurrent :> es, Eff.Process :> es, Handles :> es, Log :> es, Timeout :> es)
     => Config
     -> RenderedCommand stage
     -> Path.Absolute
@@ -196,16 +185,16 @@ with
     -> (Process -> [Text] -> Eff es a)
     -> Eff es a
 with config cmd dir onProgress onReady action =
-    Process.withProcessGroup processConfig \p -> do
+    Process.Group.withTerm processConfig \p -> do
         (ghciProcess, initialLines) <- setupProcess config p onProgress onReady
         action ghciProcess initialLines `finally` quitGhci config ghciProcess
   where
     processConfig =
-        setStdin createPipe
-            $ setStdout createPipe
-            $ setStderr createPipe
-            $ setWorkingDir dir
-            $ shell
+        Process.Typed.setStdin Process.Typed.createPipe
+            $ Process.Typed.setStdout Process.Typed.createPipe
+            $ Process.Typed.setStderr Process.Typed.createPipe
+            $ Process.Typed.setWorkingDir (Path.toFilePath dir)
+            $ Process.Typed.shell
             $ toString cmd.getRenderedCommand
 
 
@@ -258,7 +247,7 @@ exec ghciProcess command onProgress = do
 --
 -- When GHCi is 'Idle' this is a true no-op: sending SIGINT and a sync marker to
 -- an idle GHCi leaves leftover marker output in the buffers.
-interruptGhci :: (Atelier.Process :> es, Concurrent :> es, Handles :> es) => Process -> Eff es ()
+interruptGhci :: (Concurrent :> es, Eff.Process :> es, Handles :> es) => Process -> Eff es ()
 interruptGhci ghciProcess = do
     decision <- atomically do
         s <- readTVar ghciProcess.stateVar
@@ -268,7 +257,7 @@ interruptGhci ghciProcess = do
     case decision of
         InterruptDecision.NoOpIdle -> pure ()
         InterruptDecision.SendInterruptFor n -> do
-            Process.interruptProcessGroup ghciProcess.handle
+            Process.Group.interrupt ghciProcess.handle
             sendSyncCommand ghciProcess.stdin (markerFor n)
 
 
@@ -279,20 +268,21 @@ interruptGhci ghciProcess = do
 -- insufficient — test frameworks like @hspec@ and @tasty@ install SIGINT
 -- handlers that finalise the current run rather than aborting it. Safe to call
 -- from another thread while the session is running.
-terminateProcess :: (Atelier.Process :> es) => Process -> Eff es ()
+terminateProcess :: (Eff.Process :> es) => Process -> Eff es ()
 terminateProcess ghciProcess =
-    Process.terminateProcessGroup ghciProcess.handle
+    Process.Group.terminate ghciProcess.handle
 
 
 -- | Ask GHCi to @:quit@ and wait briefly for it to exit cleanly, letting it
 -- shut down gracefully before the enclosing 'withProcess' tears down the
 -- group. Never throws.
-quitGhci :: (Atelier.Process :> es, Handles :> es, Timeout :> es) => Config -> Process -> Eff es ()
+quitGhci :: (Eff.Process :> es, Handles :> es, Timeout :> es) => Config -> Process -> Eff es ()
 quitGhci config ghciProcess = do
     void $ trySync $ do
         Handles.hPutTextLn ghciProcess.stdin ":quit"
         Handles.hFlush ghciProcess.stdin
-    void $ Timeout.with config.shutdownTimeout.getAsRawUnit (Process.waitExitCode ghciProcess.handle)
+    void
+        $ Timeout.with config.shutdownTimeout.getAsRawUnit (Process.Typed.waitExitCode ghciProcess.handle)
 
 
 -- ---------------------------------------------------------------------------

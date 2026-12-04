@@ -9,16 +9,19 @@ import Atelier.Effects.Console (Console)
 import Atelier.Effects.Delay (Delay)
 import Atelier.Effects.Exit (Exit)
 import Atelier.Effects.Handles (Handles)
-import Atelier.Effects.Process (Process, getExecutablePath, proc, runProcess)
+import Atelier.Process.Typed (TypedProcess)
 import Brick (App (..), EventM, neverShowCursor)
 import Brick.BChan (BChan, writeBChanNonBlocking)
 import Brick.Keybindings (KeyConfig, KeyDispatcher)
 import Effectful.Concurrent (Concurrent)
 import Effectful.Concurrent.STM (TVar, atomically, newTVarIO, readTVarIO, writeTVar)
+import Effectful.Environment (Environment)
 import Effectful.Exception (bracket_, trySync)
 import Effectful.Reader.Static (Reader, ask)
 
 import Atelier.Effects.Conc qualified as Conc
+import Atelier.Process.Typed qualified as Process.Typed
+import Effectful.Environment qualified as Environment
 import Tricorder.API.Command qualified as Command
 import Tricorder.API.Daemon.Command qualified as Daemon.Command
 import Tricorder.API.IfThereArePendingQueries qualified as IfThereArePendingQueries
@@ -51,11 +54,12 @@ viewUi
        , Concurrent :> es
        , Console :> es
        , Delay :> es
+       , Environment :> es
        , Exit :> es
        , Handles :> es
-       , Process :> es
        , Reader Keys.Config :> es
        , Reader SocketPath :> es
+       , TypedProcess :> es
        , UnixSocket :> es
        )
     => Eff es ()
@@ -96,8 +100,9 @@ restartWorker
     :: ( BrickChan :> es
        , Concurrent :> es
        , Delay :> es
-       , Process :> es
+       , Environment :> es
        , Reader SocketPath :> es
+       , TypedProcess :> es
        , UnixSocket :> es
        )
     => BChan ()
@@ -108,13 +113,13 @@ restartWorker restartChan restarting = forever
         (BrickChan.readBChan restartChan >> atomically (writeTVar restarting True))
         (atomically $ writeTVar restarting False)
         do
-            self <- getExecutablePath
+            self <- Environment.getExecutablePath
             -- Swallow failures: a restart that errors must not take down the TUI, and
             -- the flag has to be cleared either way.
             _ <-
                 trySync
-                    $ runProcess
-                    $ proc self
+                    $ Process.Typed.runProcess
+                    $ Process.Typed.proc self
                     $ Command.toArgs
                     $ Command.Daemon
                     $ Daemon.Command.Restart IfThereArePendingQueries.DontWait

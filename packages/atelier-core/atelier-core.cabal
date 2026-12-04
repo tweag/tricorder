@@ -65,6 +65,7 @@ library
       Atelier.Effects.Posix.Daemons
       Atelier.Effects.Posix.IO
       Atelier.Effects.Process
+      Atelier.Effects.Process.Group
       Atelier.Effects.Process.Internal
       Atelier.Effects.PubSub
       Atelier.Effects.PubSub.Pub
@@ -121,6 +122,7 @@ library
       Glob ==0.10.*
     , aeson >=2.2 && <2.4
     , atelier-prelude ==0.4.*
+    , atelier-typed-process ==0.2.*
     , base >=4.18 && <4.23
     , base64-bytestring ==1.2.*
     , bytestring >=0.11 && <0.13

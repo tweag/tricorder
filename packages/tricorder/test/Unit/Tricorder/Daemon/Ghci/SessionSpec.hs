@@ -13,13 +13,13 @@ import Test.Tasty.HUnit (assertBool, assertFailure, testCase, (@?=))
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.Effects.Handles qualified as Handles
 import Atelier.Effects.Log qualified as Log
-import Atelier.Effects.Process qualified as Process
 import Atelier.Effects.PubSub.Pub qualified as Pub
 import Atelier.Effects.Timeout qualified as Timeout
 import Atelier.FileSystem.Path qualified as Path
 import Data.Map.Strict qualified as Map
 import Data.Set qualified as Set
 import Data.Text qualified as T
+import Effectful.Process qualified as Process
 import System.Timeout qualified
 
 import Tricorder.Build.Diagnostic (Diagnostic (..))
@@ -71,7 +71,7 @@ testStartupTimeout = do
                 . Handles.run
                 . Log.runNoOp
                 . Conc.runIO
-                . Process.run
+                . Process.runProcess
                 . Session.run
             $ try @Error
             $ Session.with config (\_ -> pure ()) command (ProjectRoot (Path.absolute @"/")) \_ _ -> pure ()
@@ -116,7 +116,7 @@ testSetupAndShutdown = do
                 . Handles.run
                 . Log.runNoOp
                 . Conc.runIO
-                . Process.run
+                . Process.runProcess
                 . Session.run
             $ Session.with config (\_ -> pure ()) command (ProjectRoot (Path.absolute @"/")) \_ _ -> pure ()
     result @?= Just ()

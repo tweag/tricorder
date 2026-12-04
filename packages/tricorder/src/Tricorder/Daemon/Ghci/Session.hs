@@ -12,7 +12,6 @@ where
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Handles (Handles)
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process (Process)
 import Atelier.Effects.Timeout (Timeout)
 import Effectful
     ( Effect
@@ -30,6 +29,7 @@ import Effectful.Dispatch.Dynamic
     , reinterpret
     )
 import Effectful.Exception (throwIO)
+import Effectful.Process (Process)
 import Effectful.State.Static.Shared (State, evalState, state)
 import Effectful.TH (makeEffect)
 
@@ -44,7 +44,6 @@ import Tricorder.Session.Stage (Stage (..))
 import Tricorder.Build.Progress qualified as Build (Progress (..))
 import Tricorder.Daemon.Ghci.Controls qualified as Controls
 import Tricorder.Daemon.Ghci.Process qualified as Ghci.Process
-import Tricorder.Daemon.Ghci.Process qualified as Process
 
 
 data Session :: Effect where
@@ -119,7 +118,7 @@ run = interpret $ \env -> \case
                                 { compiled = loading.index
                                 , total = loading.total
                                 }
-                Process.with config cmd dir reportProgress (\_ -> pure ()) \process startupLines -> do
+                Ghci.Process.with config cmd dir reportProgress (\_ -> pure ()) \process startupLines -> do
                     initialResult <- Ghci.Process.collectResult process startupLines dir
                     unlift
                         $ handler initialResult

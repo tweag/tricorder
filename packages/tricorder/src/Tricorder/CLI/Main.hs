@@ -21,9 +21,10 @@ import Atelier.Effects.Input qualified as Input
 import Atelier.Effects.Log qualified as Log
 import Atelier.Effects.Log.Severity qualified as Log.Severity
 import Atelier.Effects.Posix.Daemons qualified as Daemons
-import Atelier.Effects.Process qualified as Process
 import Atelier.Effects.Timeout qualified as Timeout
+import Effectful.Environment qualified as Environment
 import Effectful.FileSystem qualified as FileSystem
+import Effectful.Process qualified as Process
 
 import Tricorder.CLI.UI.Brick (runBrick)
 import Tricorder.CLI.UI.BrickChan (runBrickChan)
@@ -57,6 +58,8 @@ main =
         . CLI.Arguments.reader
         . Timeout.run
         . runConcurrent
+        . Process.runProcess
+        . Environment.runEnvironment
         . Conc.runIO
         . runBrickChan
         . runBrick
@@ -82,7 +85,6 @@ main =
         . Input.map (either @_ @Keys.Config (const def) id)
         . Input.toReader @Keys.Config
         . Daemons.run
-        . Process.run
         . UnixSocket.runIO
         . StackProject.inputWithCache
         . inputCabalFiles

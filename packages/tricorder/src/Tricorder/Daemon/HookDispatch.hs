@@ -1,8 +1,8 @@
 module Tricorder.Daemon.HookDispatch (main) where
 
 import Atelier.Effects.Log (Log)
-import Atelier.Effects.Process (Process)
 import Atelier.Effects.PubSub.Sub (Sub)
+import Effectful.Process (Process)
 import Effectful.Reader.Static (Reader)
 
 import Atelier.Effects.FileWatcher.Event qualified as FileWatcher

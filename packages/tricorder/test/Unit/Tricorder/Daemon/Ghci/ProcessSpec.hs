@@ -1,8 +1,6 @@
 module Unit.Tricorder.Daemon.Ghci.ProcessSpec (test_Process) where
 
 import Atelier.Effects.Log (Message (..))
-import Atelier.Effects.Process (terminateProcessGroup, withProcessGroup)
-import Atelier.Effects.Process.Internal (RunningProcess (..))
 import Atelier.Time (Millisecond)
 import Control.Concurrent (threadDelay)
 import Control.Concurrent.STM (newTVarIO)
@@ -38,12 +36,13 @@ import Atelier.Effects.Delay qualified as Delay
 import Atelier.Effects.Handles qualified as Handles
 import Atelier.Effects.Log qualified as Log
 import Atelier.Effects.Log.Severity qualified as Severity
-import Atelier.Effects.Process qualified as AProc
-import Atelier.Effects.Process qualified as Atelier.Process
+import Atelier.Effects.Process.Group qualified as Process.Group
 import Atelier.Effects.Timeout qualified as Timeout
+import Atelier.Process.Typed qualified as Process.Typed
 import Atelier.Types.Semaphore qualified as Sem
 import Data.Text qualified as T
-import System.Process qualified as Process
+import Effectful.Process qualified as Eff.Process
+import System.Process qualified
 import System.Timeout qualified
 
 import Tricorder.Daemon.Ghci.InterruptDecision (InterruptDecision (..))
@@ -78,7 +77,7 @@ finishMarker n = "#~TRI-FINISH-" <> show n <> "~#"
 testDrainUntil :: [TestTree]
 testDrainUntil =
     [ testCase "returns accumulated non-marker lines in order and stops at the marker" do
-        (r, w) <- Process.createPipe
+        (r, w) <- System.Process.createPipe
         (result, _msgs) <-
             runEff
                 . runWriter @[Message]
@@ -90,7 +89,7 @@ testDrainUntil =
                     Process.drainUntil r (finishMarker 1) (\_ -> pure ())
         result @?= ["line1", "line2"]
     , testCase "streams each non-marker line to onLine, in order, before returning" do
-        (r, w) <- Process.createPipe
+        (r, w) <- System.Process.createPipe
         seenRef <- newIORef []
         (result, _msgs) <-
             runEff
@@ -105,7 +104,7 @@ testDrainUntil =
         seen @?= ["a", "b", "c"]
         result @?= seen
     , testCase "skips a stale marker with a different suffix and keeps draining" do
-        (r, w) <- Process.createPipe
+        (r, w) <- System.Process.createPipe
         (result, _msgs) <-
             runEff
                 . runWriter @[Message]
@@ -122,7 +121,7 @@ testDrainUntil =
     , testCase
         "throws UnexpectedExit with ALL accumulated lines (in order) on EOF, not just the last one"
         do
-            (r, w) <- Process.createPipe
+            (r, w) <- System.Process.createPipe
             (outcome, _msgs) <-
                 runEff
                     . runWriter @[Message]
@@ -141,7 +140,7 @@ testDrainUntil =
                             @?= "Reached EOF before reading marker from GHCi.\nWas looking for marker '#~TRI-FINISH-1~#', but no such marker was found.\nAccumulated output from GHCi so far:\nfirst\nsecond\nthird"
                     other -> assertFailure ("expected UnexpectedExit, got: " <> show other)
     , testCase "throws UnexpectedExit with no lines when EOF is reached immediately" do
-        (r, w) <- Process.createPipe
+        (r, w) <- System.Process.createPipe
         (outcome, _msgs) <-
             runEff
                 . runWriter @[Message]
@@ -167,7 +166,7 @@ testDrainUntil =
     , testCase
         "logs an ERROR mentioning the missing marker and the exception when EOF is reached with no output"
         do
-            (r, w) <- Process.createPipe
+            (r, w) <- System.Process.createPipe
             (_outcome, msgs) <-
                 runEff
                     . runWriter @[Message]
@@ -182,7 +181,7 @@ testDrainUntil =
                     (finishMarker 3 `T.isInfixOf` logMsg.text) @?= True
                     ("GHCi returned no output" `T.isInfixOf` logMsg.text) @?= True
     , testCase "logs an ERROR including the accumulated output when EOF is reached mid-output" do
-        (r, w) <- Process.createPipe
+        (r, w) <- System.Process.createPipe
         (_outcome, msgs) <-
             runEff
                 . runWriter @[Message]
@@ -211,9 +210,9 @@ testDrainUntil =
 testExecGhciStaleMarker :: [TestTree]
 testExecGhciStaleMarker =
     [ testCase "skips a stale leftover marker and returns the command's real output" do
-        (stdinR, stdinW) <- Process.createPipe
-        (stdoutR, stdoutW) <- Process.createPipe
-        (stderrR, stderrW) <- Process.createPipe
+        (stdinR, stdinW) <- System.Process.createPipe
+        (stdoutR, stdoutW) <- System.Process.createPipe
+        (stderrR, stderrW) <- System.Process.createPipe
         -- A dummy process handle to fill the record; 'execGhci' never uses it.
         p <-
             startProcess
@@ -228,7 +227,7 @@ testExecGhciStaleMarker =
                     { stdin = stdinW
                     , stdout = stdoutR
                     , stderr = stderrR
-                    , handle = RunningProcess p
+                    , handle = p
                     , stateVar
                     }
             -- Mirrors 'markerFor': "#~TRI-FINISH-<n>~#".
@@ -272,9 +271,9 @@ testExecGhciStaleMarker =
 testSyncMarkerScopeIndependent :: [TestTree]
 testSyncMarkerScopeIndependent =
     [ testCase "writes the finish marker using only fully-qualified names (no bare putStrLn / >>)" do
-        (stdinR, stdinW) <- Process.createPipe
-        (stdoutR, stdoutW) <- Process.createPipe
-        (stderrR, stderrW) <- Process.createPipe
+        (stdinR, stdinW) <- System.Process.createPipe
+        (stdoutR, stdoutW) <- System.Process.createPipe
+        (stderrR, stderrW) <- System.Process.createPipe
         p <-
             startProcess
                 $ setStdin createPipe
@@ -288,7 +287,7 @@ testSyncMarkerScopeIndependent =
                     { stdin = stdinW
                     , stdout = stdoutR
                     , stderr = stderrR
-                    , handle = RunningProcess p
+                    , handle = p
                     , stateVar
                     }
             marker = "#~TRI-FINISH-9~#" :: Text
@@ -335,8 +334,8 @@ testWaitForBannerOrFail =
             lastLine = "err line " <> show lineCount
         -- The banner and error streams are pipes we drive ourselves, so the
         -- timing is deterministic rather than a race against the OS pipe buffer.
-        (bannerOut, bannerOutW) <- Process.createPipe
-        (errR, errW) <- Process.createPipe
+        (bannerOut, bannerOutW) <- System.Process.createPipe
+        (errR, errW) <- System.Process.createPipe
         result <-
             runEff
                 . runConcurrent
@@ -388,16 +387,16 @@ testWithProcessGroupCleanup =
                     . Delay.runIO
                     . Handles.run
                     . Conc.runIO
-                    . Atelier.Process.run
-                    $ withProcessGroup procConfig \p -> do
+                    . Eff.Process.runProcess
+                    $ Process.Group.withTerm procConfig \p -> do
                         -- First stdout line is the long-lived child's pid.
-                        line <- Handles.hGetLine (AProc.getStdout p)
+                        line <- Handles.hGetLine (Process.Typed.getStdout p)
                         liftIO $ writeIORef childPidRef (parsePid (T.unpack line))
                         -- Let the leader exit and reap it, so the cleanup runs
                         -- with the leader already gone — the path the bug needed.
-                        Handles.hPutTextLn (AProc.getStdin p) ""
-                        Handles.hFlush (AProc.getStdin p)
-                        void $ AProc.waitExitCode p
+                        Handles.hPutTextLn (Process.Typed.getStdin p) ""
+                        Handles.hFlush (Process.Typed.getStdin p)
+                        void $ Process.Typed.waitExitCode p
         -- Hard wall-clock bound: a regression must surface as a failed
         -- assertion, never as a hang that stalls the whole suite.
         outcome <- System.Timeout.timeout (8_000_000) scenario
@@ -440,7 +439,7 @@ testTerminateProcessGroup =
                     ignoring (stopProcess p)
                     assertFailure ("could not parse child pid from: " <> show childLine)
                 Just childPid -> do
-                    runEff . Atelier.Process.run $ terminateProcessGroup (RunningProcess p)
+                    runEff . Eff.Process.runProcess $ Process.Group.terminate p
                     died <- waitForProcessDeath childPid
                     -- Never leak the child if the assertion fails.
                     ignoring (signalProcess sigKILL (fromIntegral childPid))
@@ -526,7 +525,7 @@ testExecGhciScope =
                     { stdin = getStdin p
                     , stdout = getStdout p
                     , stderr = getStderr p
-                    , handle = RunningProcess p
+                    , handle = p
                     , stateVar
                     }
         siblingDoneRef <- newIORef False

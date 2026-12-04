@@ -7,14 +7,15 @@ module Tricorder.Daemon.Hpack.Effect
     )
 where
 
-import Atelier.Effects.Process (Process, readProcess, runProcess, setWorkingDir, shell)
 import Effectful (Effect)
 import Effectful.Dispatch.Dynamic (interpret_)
 import Effectful.Exception (trySync)
+import Effectful.Process (Process)
 import Effectful.TH (makeEffect)
 import System.Exit (ExitCode (..))
 
 import Atelier.FileSystem.Path qualified as Path
+import Atelier.Process.Typed qualified as Process.Typed
 import Data.ByteString.Char8 qualified as B8
 
 
@@ -37,14 +38,14 @@ makeEffect ''Hpack
 run :: (Process :> es) => Eff (Hpack : es) a -> Eff es a
 run = interpret_ \case
     HpackIsInPath -> do
-        exitCode <- runProcess $ shell "command -v hpack"
+        exitCode <- Process.Typed.runProcess $ Process.Typed.shell "command -v hpack"
         pure $ exitCode == ExitSuccess
     Hpack path -> do
         res <-
             trySync
-                $ readProcess
-                $ setWorkingDir (Path.takeDirectory path)
-                $ shell "hpack"
+                $ Process.Typed.readProcess
+                $ Process.Typed.setWorkingDir (Path.toFilePath $ Path.takeDirectory path)
+                $ Process.Typed.shell "hpack"
         case res of
             Left ex -> pure $ Left $ show ex
             Right (exitCode, lstdout, lstderr) -> do

@@ -7,14 +7,17 @@ module Tricorder.SourceLookup.GhcPkg
     )
 where
 
-import Atelier.Effects.Process (Process, readProcessSafe)
+import Atelier.Process.Typed (ExitCode (..))
 import Effectful (Effect)
 import Effectful.Dispatch.Dynamic (interpret, reinterpret)
+import Effectful.Exception (trySync)
+import Effectful.Process (Process)
 import Effectful.State.Static.Shared (evalState, get, put)
 import Effectful.TH (makeEffect)
 import Tricorder.SourceLookup.PackageId (PackageId (..))
 import Tricorder.SourceLookup.SourceQuery (ModuleName (..))
 
+import Atelier.Process.Typed qualified as Process.Typed
 import Data.Text qualified as T
 
 import Tricorder.Session.Repl (Repl (..))
@@ -55,3 +58,11 @@ runGhcPkgScripted script = reinterpret (evalState script) \_ -> \case
         get >>= \case
             NextFindModule result : rest -> put rest >> pure result
             _ -> error "GhcPkgScripted: expected NextFindModule but queue was empty or mismatched"
+
+
+readProcessSafe :: (Process :> es) => FilePath -> [String] -> Eff es (Maybe Text)
+readProcessSafe cmd args = do
+    result <- trySync $ Process.Typed.readProcessStdout (Process.Typed.proc cmd args)
+    pure $ case result of
+        Right (ExitSuccess, out) -> Just (decodeUtf8 out)
+        _ -> Nothing

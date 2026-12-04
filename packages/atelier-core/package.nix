@@ -48,6 +48,7 @@ in
       "Glob"
       "aeson"
       "atelier-prelude"
+      "atelier-typed-process"
       "base64-bytestring"
       "bytestring"
       "casing"

@@ -13,6 +13,15 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
   carrier for generic `FromJSON`/`ToJSON` instances that renders field names
   and constructor tags in `camelCase`, `PascalCase`, `quiet_snake_case`,
   `SCREAMING_SNAKE_CASE` or `kebab-case`. Non-breaking.
+- `Atelier.Effects.Process.Group`: `Effectful.Process` operations for working
+  with process groups in a structured manner.
+
+### Deprecated
+
+- `Atelier.Effects.Process`: sits as a halfway measure between lifting
+  `typed-process` into `Eff` and adding some structured operations for working
+  with process groups. Use `Atelier.Effects.Process.Group` and the
+  `atelier-typed-process` package's `Atelier.Process.Typed` instead.
 
 ## [1.2.0.0] - 2026-11-24
 
