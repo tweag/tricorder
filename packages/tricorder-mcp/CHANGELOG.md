@@ -93,3 +93,16 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 ### Added
 
 - Initial release.
+
+[unreleased]: https://github.com/tweag/tricorder-mcp/compare/tricorder-mcp-1.0.1.0...HEAD
+[1.0.1.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-1.0.0.1...tricorder-mcp-1.0.1.0
+[1.0.0.1]: https://github.com/tweag/tricorder/compare/tricorder-mcp-1.0.0.0...tricorder-mcp-1.0.0.1
+[1.0.0.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.2.0.0...tricorder-mcp-1.0.0.0
+[0.2.0.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.3.1...tricorder-mcp-0.2.0.0
+[0.1.3.1]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.3.0...tricorder-mcp-0.1.3.1
+[0.1.3.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.2.2...tricorder-mcp-0.1.3.0
+[0.1.2.2]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.2.1...tricorder-mcp-0.1.2.2
+[0.1.2.1]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.2.0...tricorder-mcp-0.1.2.1
+[0.1.2.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.1.0...tricorder-mcp-0.1.2.0
+[0.1.1.0]: https://github.com/tweag/tricorder/compare/tricorder-mcp-0.1.0.0...tricorder-mcp-0.1.1.0
+[0.1.0.0]: https://github.com/tweag/tricorder/releases/tag/tricorder-mcp-0.1.0.0

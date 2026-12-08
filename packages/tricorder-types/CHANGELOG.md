@@ -129,3 +129,17 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 ### Added
 
 - Initial release.
+
+[unreleased]: https://github.com/tweag/tricorder-types/compare/tricorder-types-1.2.0.0...HEAD
+[1.2.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-1.1.0.0...tricorder-types-1.2.0.0
+[1.1.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-1.0.0.0...tricorder-types-1.1.0.0
+[1.0.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.6.0.0...tricorder-types-1.0.0.0
+[0.6.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.5.0.0...tricorder-types-0.6.0.0
+[0.5.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.4.2.0...tricorder-types-0.5.0.0
+[0.4.2.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.4.1.0...tricorder-types-0.4.2.0
+[0.4.1.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.4.0.0...tricorder-types-0.4.1.0
+[0.4.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.3.1.0...tricorder-types-0.4.0.0
+[0.3.1.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.3.0.0...tricorder-types-0.3.1.0
+[0.3.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.2.0.0...tricorder-types-0.3.0.0
+[0.2.0.0]: https://github.com/tweag/tricorder/compare/tricorder-types-0.1.0.0...tricorder-types-0.2.0.0
+[0.1.0.0]: https://github.com/tweag/tricorder/releases/tag/tricorder-types-0.1.0.0

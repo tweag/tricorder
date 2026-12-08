@@ -51,3 +51,11 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
   are intentionally not re-exported; the corresponding `atelier-core` effects
   (e.g. `Atelier.Effects.Env`, `Atelier.Effects.File`, `Atelier.Effects.Console`)
   should be used instead.
+
+[unreleased]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.4.1.0...HEAD
+[0.4.1.0]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.4.0.0...atelier-prelude-0.4.1.0
+[0.4.0.0]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.3.1.0...atelier-prelude-0.4.0.0
+[0.3.1.0]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.3.0.0...atelier-prelude-0.3.1.0
+[0.3.0.0]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.2.0.0...atelier-prelude-0.3.0.0
+[0.2.0.0]: https://github.com/tweag/tricorder/compare/atelier-prelude-0.1.0.0...atelier-prelude-0.2.0.0
+[0.1.0.0]: https://github.com/tweag/tricorder/releases/tag/atelier-prelude-0.1.0.0
