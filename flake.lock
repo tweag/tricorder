@@ -772,10 +772,6 @@
         "nixpkgs": [
           "haskell-nix",
           "nixpkgs-unstable"
-        ],
-        "nixpkgs-2605": [
-          "haskell-nix",
-          "nixpkgs-2605"
         ]
       }
     },
