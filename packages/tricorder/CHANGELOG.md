@@ -492,3 +492,24 @@ ghci` is not compatible with the form `kind:name` (but `cabal repl` is), but
 
 [Features of Tricorder - Eval Comments]: ../docs/features-of-tricorder.md#eval-comments
 [Configuring Tricorder]: /docs/configuring-tricorder.md
+[unreleased]: https://github.com/tweag/tricorder/compare/tricorder-1.1.1.0...HEAD
+[1.1.1.0]: https://github.com/tweag/tricorder/compare/tricorder-1.1.0.0...tricorder-1.1.1.0
+[1.1.0.0]: https://github.com/tweag/tricorder/compare/tricorder-1.0.0.0...tricorder-1.1.0.0
+[1.0.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.7.0.0...tricorder-1.0.0.0
+[0.7.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.6.0.0...tricorder-0.7.0.0
+[0.6.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.5.0.0...tricorder-0.6.0.0
+[0.5.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.4.1.1...tricorder-0.5.0.0
+[0.4.1.1]: https://github.com/tweag/tricorder/compare/tricorder-0.4.1.0...tricorder-0.4.1.1
+[0.4.1.0]: https://github.com/tweag/tricorder/compare/tricorder-0.4.0.0...tricorder-0.4.1.0
+[0.4.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.3.0.0...tricorder-0.4.0.0
+[0.3.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.2.2.3...tricorder-0.3.0.0
+[0.2.2.3]: https://github.com/tweag/tricorder/compare/tricorder-0.2.2.2...tricorder-0.2.2.3
+[0.2.2.2]: https://github.com/tweag/tricorder/compare/tricorder-0.2.2.1...tricorder-0.2.2.2
+[0.2.2.1]: https://github.com/tweag/tricorder/compare/tricorder-0.2.2.0...tricorder-0.2.2.1
+[0.2.2.0]: https://github.com/tweag/tricorder/compare/tricorder-0.2.1.0...tricorder-0.2.2.0
+[0.2.1.0]: https://github.com/tweag/tricorder/compare/tricorder-0.2.0.1...tricorder-0.2.1.0
+[0.2.0.1]: https://github.com/tweag/tricorder/compare/tricorder-0.2.0.0...tricorder-0.2.0.1
+[0.2.0.0]: https://github.com/tweag/tricorder/compare/tricorder-0.1.1.0...tricorder-0.2.0.0
+[0.1.1.0]: https://github.com/tweag/tricorder/compare/tricorder-0.1.0.1...tricorder-0.1.1.0
+[0.1.0.1]: https://github.com/tweag/tricorder/compare/tricorder-0.1.0.0...tricorder-0.1.0.1
+[0.1.0.0]: https://github.com/tweag/tricorder/releases/tag/tricorder-0.1.0.0

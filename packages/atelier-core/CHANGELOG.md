@@ -329,3 +329,22 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 
 - Initial release: foundational Effectful-based effects and utilities,
   extracted from the atelier toolkit.
+
+[unreleased]: https://github.com/tweag/tricorder/compare/atelier-core-1.2.0.0...HEAD
+[1.2.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-1.1.0.0...atelier-core-1.2.0.0
+[1.1.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-1.0.0.0...atelier-core-1.1.0.0
+[1.0.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.8.1.0...atelier-core-1.0.0.0
+[0.8.1.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.8.0.0...atelier-core-0.8.1.0
+[0.8.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.7.3.0...atelier-core-0.8.0.0
+[0.7.3.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.7.2.0...atelier-core-0.7.3.0
+[0.7.2.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.7.1.0...atelier-core-0.7.2.0
+[0.7.1.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.7.0.0...atelier-core-0.7.1.0
+[0.7.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.6.1.0...atelier-core-0.7.0.0
+[0.6.1.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.6.0.0...atelier-core-0.6.1.0
+[0.6.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.5.0.0...atelier-core-0.6.0.0
+[0.5.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.4.0.1...atelier-core-0.5.0.0
+[0.4.0.1]: https://github.com/tweag/tricorder/compare/atelier-core-0.4.0.0...atelier-core-0.4.0.1
+[0.4.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.3.0.0...atelier-core-0.4.0.0
+[0.3.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.2.0.0...atelier-core-0.3.0.0
+[0.2.0.0]: https://github.com/tweag/tricorder/compare/atelier-core-0.1.0.0...atelier-core-0.2.0.0
+[0.1.0.0]: https://github.com/tweag/tricorder/releases/tag/atelier-core-0.1.0.0
