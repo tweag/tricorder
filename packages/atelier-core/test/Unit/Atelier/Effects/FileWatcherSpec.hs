@@ -10,6 +10,8 @@ import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))
 import Test.Tasty.Hedgehog (testProperty)
 
+import Atelier.FileSystem.Path qualified as Path
+import Atelier.FileSystem.Path.Internal qualified as Path.Internal
 import Hedgehog.Gen qualified as Gen
 import Hedgehog.Range qualified as Range
 
@@ -24,8 +26,6 @@ import Atelier.Effects.FileWatcher.Watch (Watch)
 
 import Atelier.Effects.FileWatcher qualified as FileWatcher
 import Atelier.Effects.FileWatcher.Watch qualified as Watch
-import Atelier.FileSystem.Path qualified as Path
-import Atelier.FileSystem.Path.Internal qualified as Path.Internal
 
 
 test_FileWatcher :: TestTree

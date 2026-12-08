@@ -32,11 +32,10 @@ import Effectful.Dispatch.Static
 import System.IO (BufferMode (..), Handle, SeekMode (..))
 import Prelude
 
+import Atelier.FileSystem.Path qualified as Path
 import Data.ByteString.Lazy.Char8 qualified as LB8
 import Data.Text.IO qualified as TIO
 import System.IO qualified as IO
-
-import Atelier.FileSystem.Path qualified as Path
 
 
 -- | Operations concerning file handles.

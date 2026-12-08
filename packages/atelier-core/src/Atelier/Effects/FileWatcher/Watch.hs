@@ -17,9 +17,8 @@ module Atelier.Effects.FileWatcher.Watch
     )
 where
 
-import Data.Text qualified as T
-
 import Atelier.FileSystem.Path qualified as Path
+import Data.Text qualified as T
 
 
 -- | Specification of a directory to watch recursively, with a file predicate.

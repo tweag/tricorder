@@ -71,12 +71,11 @@ import System.Process.Typed
     , useHandleClose
     )
 
+import Atelier.FileSystem.Path qualified as Path
 import System.Environment qualified as Env
 import System.Process.Typed qualified as TP
 
 import Atelier.Effects.Process.Internal (RunningProcess (..))
-
-import Atelier.FileSystem.Path qualified as Path
 
 
 -- | The process's stdin stream (its type set by the 'ProcessConfig').

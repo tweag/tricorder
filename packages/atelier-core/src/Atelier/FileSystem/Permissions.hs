@@ -27,14 +27,13 @@ module Atelier.FileSystem.Permissions
     )
 where
 
+import Atelier.FileSystem.Path.Internal (Absolute, Any, Relative, SafePath (..), UnsafePath (..))
 import Effectful (Effect)
 import Effectful.FileSystem (FileSystem, Permissions)
 import Prelude hiding (Any (..))
 
 import Effectful.FileSystem qualified as FileSystem
 import Effectful.FileSystem qualified as Reexports
-
-import Atelier.FileSystem.Path.Internal (Absolute, Any, Relative, SafePath (..), UnsafePath (..))
 
 
 class Actions (es :: [Effect]) path where

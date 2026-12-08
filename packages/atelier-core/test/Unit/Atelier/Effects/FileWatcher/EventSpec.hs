@@ -3,9 +3,9 @@ module Unit.Atelier.Effects.FileWatcher.EventSpec (test_Event) where
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))
 
-import Atelier.Effects.FileWatcher.Event (Event (..), collapse)
-
 import Atelier.FileSystem.Path qualified as Path
+
+import Atelier.Effects.FileWatcher.Event (Event (..), collapse)
 
 
 test_Event :: TestTree

@@ -32,6 +32,14 @@ module Atelier.FileSystem.File
     )
 where
 
+import Atelier.FileSystem.Path.Internal
+    ( Absolute (..)
+    , Any (..)
+    , Relative (..)
+    , SafePath (..)
+    , UnsafePath (..)
+    , unsafeFromPath
+    )
 import Data.Time (UTCTime)
 import Effectful.Dispatch.Static (StaticRep, getStaticRep, unsafeEff_)
 import Effectful.FileSystem (FileSystem)
@@ -42,15 +50,6 @@ import Data.ByteString.Lazy.Char8 qualified as BL8
 import Data.Text.IO qualified as Text.IO
 import Effectful.FileSystem qualified as FileSystem
 import System.IO qualified as IO
-
-import Atelier.FileSystem.Path.Internal
-    ( Absolute (..)
-    , Any (..)
-    , Relative (..)
-    , SafePath (..)
-    , UnsafePath (..)
-    , unsafeFromPath
-    )
 
 
 class Actions es path where

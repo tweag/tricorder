@@ -66,9 +66,10 @@ jobs:
     needs:
       - checks
       - release-hackage-atelier-core
+      - release-hackage-atelier-path
       - release-hackage-atelier-prelude
-      - release-hackage-tricorder-types
       - release-hackage-atelier-typed-process
+      - release-hackage-tricorder-types
     if: ${{ !failure() && needs.checks.result == 'success' }}
     secrets: inherit
     with:

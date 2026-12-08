@@ -22,6 +22,11 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 - `Atelier.Effects.Daemons.PidFile`: contains the `PidFile` type from
   `Atelier.Effects.Posix.Daemons`.
 
+### Removed
+
+- `Atelier.FileSystem.Path`: moved to separate package `atelier-path`.
+- `Atelier.FileSystem.Path.Symbol`: moved to separate package `atelier-path`.
+
 ### Deprecated
 
 - `Atelier.Effects.Process`: sits as a halfway measure between lifting

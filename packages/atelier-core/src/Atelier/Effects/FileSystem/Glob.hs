@@ -22,10 +22,9 @@ import Effectful.State.Static.Shared (evalState, get, put)
 import Effectful.TH (makeEffect)
 import System.FilePath.Glob (GlobOptions, Pattern)
 
+import Atelier.FileSystem.Path qualified as Path
 import System.FilePath.Glob qualified as Glob
 import System.FilePath.Glob qualified as GlobExports hiding (glob, globDir, globDir1, globDirWith)
-
-import Atelier.FileSystem.Path qualified as Path
 
 
 data Glob :: Effect where

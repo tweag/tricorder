@@ -40,10 +40,9 @@ import System.FSNotify hiding
     , withManagerConf
     )
 
-import System.FSNotify qualified as FSNotify
-
 import Atelier.FileSystem.Path qualified as Path
 import Atelier.FileSystem.Path.Internal qualified as Path.Internal
+import System.FSNotify qualified as FSNotify
 
 
 data FSNotify :: Effect
