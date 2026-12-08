@@ -33,6 +33,16 @@ jobs:
     with:
       package-name: atelier-path
 
+  release-hackage-atelier-filesystem:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+      - checks
+      - release-hackage-atelier-prelude
+      - release-hackage-atelier-path
+    secrets: inherit
+    with:
+      package-name: atelier-filesystem
+
   release-hackage-atelier-typed-process:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
