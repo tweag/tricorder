@@ -10,7 +10,7 @@ synopsis:       Shared domain types for various Tricorder components
 description:    Shared domain types for various Tricorder components like
                 [Tricorder itself](https://hackage.haskell.org/package/tricorder) and
                 [tricorder-mcp](https://hackage.haskell.org/package/tricorder-mcp).
-category:       Development
+category:       Tricorder
 homepage:       https://github.com/tweag/tricorder#readme
 bug-reports:    https://github.com/tweag/tricorder/issues
 author:         Christian Georgii

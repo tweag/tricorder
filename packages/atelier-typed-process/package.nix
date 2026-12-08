@@ -35,7 +35,7 @@ in
   synopsis = "typed-process lifted for use with effectful";
   description = "Lifted functions from `typed-process` to use with the `effectful` effect system.";
   github = "tweag/tricorder";
-  category = "System";
+  category = "Atelier";
 
   extra-doc-files = [
     "CHANGELOG.md"

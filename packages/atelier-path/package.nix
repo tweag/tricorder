@@ -8,7 +8,7 @@ in
   synopsis = "Typed, distinct paths for disambiguating between absolute and relative paths, for use with Effectful";
   description = "Stricter types over FilePath to better distinguish between absolute and relative paths for the situations that need it, for use with the Effectful effect system.";
   github = "tweag/tricorder";
-  category = "System";
+  category = "Atelier";
 
   extra-doc-files = [
     "CHANGELOG.md"

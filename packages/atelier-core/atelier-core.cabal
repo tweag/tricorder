@@ -8,7 +8,7 @@ name:           atelier-core
 version:        1.2.0.0
 synopsis:       Foundational Effectful-based effects and utilities
 description:    Core effects and utilities for effect-based applications, built on Effectful — part of the atelier toolkit.
-category:       Control
+category:       Atelier
 homepage:       https://github.com/tweag/tricorder#readme
 bug-reports:    https://github.com/tweag/tricorder/issues
 author:         Christian Georgii
