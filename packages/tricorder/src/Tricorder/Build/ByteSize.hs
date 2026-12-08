@@ -7,7 +7,7 @@ module Tricorder.Build.ByteSize
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import GHC.Generics (Generically (..))
 import Text.Megaparsec (Parsec, eof, parseMaybe)
@@ -20,7 +20,7 @@ import Text.Show qualified as S
 
 data ByteSize = ByteSize {amount :: Integer, unit :: Unit}
     deriving stock (Eq, Generic, Ord)
-    deriving (ToJSON) via QuietSnake ByteSize
+    deriving (ToJSON) via Cased QuietSnake ByteSize
 
 
 instance Show ByteSize where

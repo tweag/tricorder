@@ -35,6 +35,7 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
   `atelier-typed-process` package's `Atelier.Process.Typed` instead.
 - `Atelier.Effects.Posix.Daemons`: use `Atelier.Effects.Daemons.Forking` and
   `Atelier.Effects.Daemons.PidFile` instead.
+- `Atelier.Types.JSON.QuietSnake`: use `Atelier.Types.JSON.Cased` instead.
 
 ## [1.2.0.0] - 2026-11-24
 

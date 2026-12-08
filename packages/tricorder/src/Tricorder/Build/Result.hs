@@ -1,7 +1,7 @@
 module Tricorder.Build.Result (Result (..)) where
 
 import Atelier.Effects.Clock (UTCTime)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 
 import Tricorder.Build.Diagnostic (Diagnostic)
@@ -15,4 +15,4 @@ data Result = Result
     , diagnostics :: [Diagnostic]
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Result
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Result

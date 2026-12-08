@@ -7,7 +7,7 @@ import Test.Tasty.HUnit (testCase, (@?=))
 
 import Data.ByteString.Lazy qualified as LBS
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 
 
@@ -18,7 +18,7 @@ data Fixture = Fixture
     , count :: Int
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Fixture
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Fixture
 
 
 instance Default Fixture where
@@ -31,7 +31,7 @@ instance Default Fixture where
 
 
 decodeWithDefaults :: LBS.ByteString -> Either String Fixture
-decodeWithDefaults bs = getQuietSnake . getWithDefaults <$> eitherDecode @(WithDefaults (QuietSnake Fixture)) bs
+decodeWithDefaults bs = getCased . getWithDefaults <$> eitherDecode @(WithDefaults (Cased QuietSnake Fixture)) bs
 
 
 test_WithDefaults :: TestTree

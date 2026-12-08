@@ -1,6 +1,6 @@
 module Tricorder.Build.PostBuild (PostBuild (..)) where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 
 import Tricorder.Build.EvalComment qualified as Eval
@@ -12,4 +12,4 @@ data PostBuild = PostBuild
     , evalComments :: Eval.Phase
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake PostBuild
+    deriving (FromJSON, ToJSON) via Cased QuietSnake PostBuild

@@ -1,6 +1,6 @@
 module Tricorder.Build.State (State (..)) where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 
 import Tricorder.Build.Id (Id)
@@ -12,4 +12,4 @@ data State = State
     , buildId :: Id
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake State
+    deriving (FromJSON, ToJSON) via Cased QuietSnake State

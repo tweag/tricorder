@@ -14,6 +14,7 @@
 --     deriving (FromJSON, ToJSON) via (QuietSnake Settings)
 -- @
 module Atelier.Types.JSON.QuietSnake
+    {-# DEPRECATED "Use 'Atelier.Types.JSON.Cased' instead." #-}
     ( QuietSnake (..)
     , options
     )

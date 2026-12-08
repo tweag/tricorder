@@ -8,7 +8,7 @@ module Tricorder.Session.Hooks
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Default (Default (..))
@@ -29,8 +29,8 @@ data Hooks = Hooks
     , haskell :: Maybe HaskellHooks
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake Hooks
-    deriving (FromJSON) via WithDefaults (QuietSnake Hooks)
+    deriving (ToJSON) via Cased QuietSnake Hooks
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake Hooks)
 
 
 instance Default Hooks where
@@ -59,8 +59,8 @@ data HookPair = HookPair
     , after :: Maybe Hook
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake HookPair
-    deriving (FromJSON) via WithDefaults (QuietSnake HookPair)
+    deriving (ToJSON) via Cased QuietSnake HookPair
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake HookPair)
 
 
 instance Default HookPair where

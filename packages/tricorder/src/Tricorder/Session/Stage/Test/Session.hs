@@ -9,7 +9,7 @@ where
 
 import Atelier.Effects.Log (Log)
 import Atelier.Time (AsRawUnit (..), Millisecond)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import Data.Default (Default (..))
 
@@ -42,7 +42,7 @@ data Session = Session
     , ghci :: Ghci.Config
     }
     deriving stock (Eq, Generic)
-    deriving (ToJSON) via QuietSnake Session
+    deriving (ToJSON) via Cased QuietSnake Session
 
 
 instance Default Session where
@@ -61,7 +61,7 @@ data ResolvedTestOptions = ResolvedTestOptions
     , memoryLimit :: Maybe ByteSize
     }
     deriving stock (Eq, Generic)
-    deriving (ToJSON) via QuietSnake ResolvedTestOptions
+    deriving (ToJSON) via Cased QuietSnake ResolvedTestOptions
 
 
 instance Default ResolvedTestOptions where

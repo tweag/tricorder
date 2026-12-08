@@ -6,9 +6,7 @@ module Tricorder.Daemon.DaemonInfo
 where
 
 import Atelier.Effects.Input (Input)
-import Atelier.Types.JSON.QuietSnake
-    ( QuietSnake (..)
-    )
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import Effectful.Reader.Static (Reader, ask)
 
@@ -27,7 +25,7 @@ data DaemonInfo = DaemonInfo
     , projectRoot :: ProjectRoot
     }
     deriving stock (Eq, Generic)
-    deriving (ToJSON) via QuietSnake DaemonInfo
+    deriving (ToJSON) via Cased QuietSnake DaemonInfo
 
 
 load

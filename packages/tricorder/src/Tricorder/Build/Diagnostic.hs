@@ -1,6 +1,6 @@
 module Tricorder.Build.Diagnostic (Diagnostic (..)) where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 
 import Tricorder.Build.DiagnosticLocation (DiagnosticLocation)
@@ -18,4 +18,4 @@ data Diagnostic = Diagnostic
     , text :: Text
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Diagnostic
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Diagnostic

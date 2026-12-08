@@ -6,7 +6,7 @@ module Tricorder.Session.Stage.Test.Config
 where
 
 import Atelier.Time (AsRawUnit, Millisecond)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON (..), ToJSON, Value (..))
 import Data.Aeson.Types (ToJSON (..))
 import Data.Default (Default (..))
@@ -48,7 +48,7 @@ data Options = Options
     , memoryLimit :: Maybe Text
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Options
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Options
 
 
 instance Default Options where

@@ -15,7 +15,7 @@ module Tricorder.Build.EvalComment
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON (..), ToJSON (..), Value (..), withObject, (.:))
 import GHC.Generics (Generically (..))
 import Text.Megaparsec
@@ -217,4 +217,4 @@ data JsonOutput
     | NoEvalCommentsFound
     | Done Comments
     deriving stock (Generic)
-    deriving (ToJSON) via QuietSnake JsonOutput
+    deriving (ToJSON) via Cased QuietSnake JsonOutput
