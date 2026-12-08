@@ -1,6 +1,6 @@
 module Tricorder.Session.Config (Config (..)) where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.Renamed (Renamed)
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 import Data.Aeson (FromJSON (..), ToJSON)
@@ -30,8 +30,8 @@ data Config = Config
     , testTargets :: Maybe (Renamed "test_targets" "test.targets")
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake Config
-    deriving (FromJSON) via WithDefaults (QuietSnake Config)
+    deriving (ToJSON) via Cased QuietSnake Config
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake Config)
 
 
 instance Default Config where

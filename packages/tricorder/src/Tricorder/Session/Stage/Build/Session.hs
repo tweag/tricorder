@@ -5,7 +5,7 @@ module Tricorder.Session.Stage.Build.Session
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import Data.Default (Default (..))
 import Effectful.FileSystem (FileSystem)
@@ -38,7 +38,7 @@ data Session = Session
     , ghci :: Ghci.Config
     }
     deriving stock (Eq, Generic)
-    deriving (ToJSON) via QuietSnake Session
+    deriving (ToJSON) via Cased QuietSnake Session
 
 
 instance Default Session where

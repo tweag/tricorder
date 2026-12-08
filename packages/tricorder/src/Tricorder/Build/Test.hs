@@ -15,7 +15,7 @@ module Tricorder.Build.Test
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON (..), ToJSON (..))
 
 import Data.Map.Strict qualified as Map
@@ -57,7 +57,7 @@ data Suite
     | SuiteErrored SuiteError
     | SuiteCompleted SuiteCompletion
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Suite
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Suite
 
 
 isFailedRun :: Suite -> Bool
@@ -71,14 +71,14 @@ data Progress = Progress
     , total :: Int
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Progress
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Progress
 
 
 data Outcome
     = Passed
     | Failed Text
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Outcome
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Outcome
 
 
 data Case = Case
@@ -86,7 +86,7 @@ data Case = Case
     , outcome :: Outcome
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake Case
+    deriving (FromJSON, ToJSON) via Cased QuietSnake Case
 
 
 caseFailed :: Case -> Bool
@@ -98,7 +98,7 @@ newtype SuiteError = SuiteError
     { message :: Text
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake SuiteError
+    deriving (FromJSON, ToJSON) via Cased QuietSnake SuiteError
 
 
 data SuiteCompletion = SuiteCompletion
@@ -108,4 +108,4 @@ data SuiteCompletion = SuiteCompletion
     , duration :: Maybe Duration
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake SuiteCompletion
+    deriving (FromJSON, ToJSON) via Cased QuietSnake SuiteCompletion

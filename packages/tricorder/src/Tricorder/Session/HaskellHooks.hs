@@ -4,7 +4,7 @@ module Tricorder.Session.HaskellHooks
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Default (Default (..))
 
@@ -21,7 +21,7 @@ data HaskellHooks = HaskellHooks
     , fileRemoved :: Maybe Hook
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake HaskellHooks
+    deriving (FromJSON, ToJSON) via Cased QuietSnake HaskellHooks
 
 
 instance Default HaskellHooks where

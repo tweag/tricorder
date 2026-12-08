@@ -9,7 +9,7 @@ module Tricorder.Session.CommandTemplate
     )
 where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import Data.Default (Default (..))
 
@@ -34,7 +34,7 @@ data CommandTemplate (stage :: Stage) = CommandTemplate
     -- see 'targetsPlaceholder' and 'targetPlaceholder'.
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake (CommandTemplate stage)
+    deriving (ToJSON) via Cased QuietSnake (CommandTemplate stage)
 
 
 -- | The @{targets}@ placeholder, used by @build@: one invocation covers

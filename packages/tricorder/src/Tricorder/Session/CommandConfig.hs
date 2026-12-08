@@ -1,6 +1,6 @@
 module Tricorder.Session.CommandConfig (CommandConfig (..)) where
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Default (Default (..))
 
@@ -29,7 +29,7 @@ data CommandConfig (stage :: Stage) = CommandConfig
     -- ^ Configuration pertaining to GHCi for the given stage.
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON, ToJSON) via QuietSnake (CommandConfig stage)
+    deriving (FromJSON, ToJSON) via Cased QuietSnake (CommandConfig stage)
 
 
 instance Default (CommandConfig stage) where

@@ -10,7 +10,7 @@ import Data.Aeson qualified as Aeson
 import Data.Aeson.KeyMap qualified as KM
 
 import Atelier.Config (LoadedConfig (..), extractNestedConfig)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 
 
@@ -91,7 +91,7 @@ testExtractNestedConfig =
 data Val = Val {value :: Text}
     deriving stock (Eq, Generic, Show)
     deriving (ToJSON) via Generically Val
-    deriving (FromJSON) via WithDefaults (QuietSnake Val)
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake Val)
 
 
 instance Default Val where

@@ -12,7 +12,7 @@ import Data.Aeson (FromJSON)
 import Data.Default (Default (..))
 import Data.Time (NominalDiffTime)
 
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 
 
 -- | Configuration for a TTL-evicting cache
@@ -23,7 +23,7 @@ data Config = Config
     -- ^ How often the background cleanup thread runs to evict expired entries.
     }
     deriving stock (Eq, Generic, Show)
-    deriving (FromJSON) via QuietSnake Config
+    deriving (FromJSON) via Cased QuietSnake Config
 
 
 instance Default Config where

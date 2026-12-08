@@ -5,7 +5,7 @@ module Tricorder.Daemon.Ghci.Config.File
 where
 
 import Atelier.Time (AsRawUnit (..), Millisecond)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Default (Default (..))
@@ -25,8 +25,8 @@ data File = File
     -- Use this to inject session-wide options such as @:set -XOverloadedStrings@.
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake File
-    deriving (FromJSON) via WithDefaults (QuietSnake File)
+    deriving (ToJSON) via Cased QuietSnake File
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake File)
 
 
 instance Default File where

@@ -7,7 +7,7 @@ where
 
 import Atelier.Effects.Input (Input)
 import Atelier.Effects.Log (Log)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Data.Aeson (ToJSON)
 import Data.Default (Default (..))
 import Effectful.FileSystem (FileSystem)
@@ -63,7 +63,7 @@ data Session = Session
     , idleTimeout :: IdleTimeout
     }
     deriving stock (Eq, Generic)
-    deriving (ToJSON) via QuietSnake Session
+    deriving (ToJSON) via Cased QuietSnake Session
 
 
 instance Default Session where

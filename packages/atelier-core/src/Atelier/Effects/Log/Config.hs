@@ -7,7 +7,7 @@ import Data.Aeson (FromJSON, ToJSON)
 import Data.Default (Default (..))
 
 import Atelier.Effects.Log.Severity (Severity)
-import Atelier.Types.JSON.QuietSnake (QuietSnake (..))
+import Atelier.Types.JSON.Cased (Cased (..), Casing (..))
 import Atelier.Types.JSON.WithDefaults (WithDefaults (..))
 
 
@@ -17,8 +17,8 @@ data Config = Config
     -- ^ Messages below this severity are discarded.
     }
     deriving stock (Eq, Generic, Show)
-    deriving (ToJSON) via QuietSnake Config
-    deriving (FromJSON) via WithDefaults (QuietSnake Config)
+    deriving (ToJSON) via Cased QuietSnake Config
+    deriving (FromJSON) via WithDefaults (Cased QuietSnake Config)
 
 
 instance Default Config where
