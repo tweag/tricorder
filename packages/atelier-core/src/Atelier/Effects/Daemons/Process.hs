@@ -23,6 +23,7 @@ import Effectful.Process (Process)
 import Effectful.TH (makeEffect)
 import System.IO.Error (userError)
 
+import Atelier.FileSystem.File qualified as File
 import Atelier.FileSystem.Path qualified as Path
 import Atelier.Process.Typed qualified as Process.Typed
 import Data.ByteString.Char8 qualified as B8
@@ -36,7 +37,6 @@ import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Daemons.PidFile (PidFile (..))
 
 import Atelier.Effects.Conc qualified as Conc
-import Atelier.FileSystem.File qualified as File
 
 
 data Daemons :: Effect where
