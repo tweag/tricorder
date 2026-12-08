@@ -28,11 +28,18 @@ let
         "^>=${concatStringsSep "." (take 2 (splitVersion version))}";
     }) packageNames
   );
+  baseWithoutPrelude = {
+    name = "base";
+    version = constraints.base;
+    mixin = [ "hiding (Prelude)" ];
+  };
+
   depList = map dep;
   constraints = packageVersions // {
     Cabal = ">=3.12 && <3.17";
     Cabal-syntax = ">=3.12 && <3.17";
     Glob = ">=0.10 && <0.11";
+    Win32 = ">=2.14 && <2.15";
     aeson = ">=2.2 && <2.4";
     autodocodec = ">=0.6 && <0.8";
     autodocodec-schema = ">=0.2 && <0.3";
@@ -93,5 +100,10 @@ let
   };
 in
 {
-  inherit constraints dep depList;
+  inherit
+    constraints
+    dep
+    depList
+    baseWithoutPrelude
+    ;
 }
