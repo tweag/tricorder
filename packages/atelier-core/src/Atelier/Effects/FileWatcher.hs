@@ -65,6 +65,7 @@ import Effectful.State.Static.Shared (evalState, get, put)
 import Effectful.TH (makeEffect)
 import System.FSNotify (eventPath)
 
+import Atelier.FileSystem.Path qualified as Path
 import Effectful.Concurrent qualified as Concurrent
 
 import Atelier.Effects.Debounce (Debounce)
@@ -80,7 +81,6 @@ import Atelier.Effects.FSNotify qualified as FSNotify
 import Atelier.Effects.FileWatcher.Event qualified as Event
 import Atelier.Effects.FileWatcher.Watch qualified as Watch
 import Atelier.Effects.Log qualified as Log
-import Atelier.FileSystem.Path qualified as Path
 import Atelier.Time qualified as Time
 
 

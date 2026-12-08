@@ -12,6 +12,7 @@ module Atelier.Effects.Daemons.Process
     )
 where
 
+import Atelier.FileSystem.Path (Path)
 import Effectful (Effect, IOE)
 import Effectful.Dispatch.Dynamic (interpret_)
 import Effectful.Environment (Environment)
@@ -22,6 +23,7 @@ import Effectful.Process (Process)
 import Effectful.TH (makeEffect)
 import System.IO.Error (userError)
 
+import Atelier.FileSystem.Path qualified as Path
 import Atelier.Process.Typed qualified as Process.Typed
 import Data.ByteString.Char8 qualified as B8
 import Effectful.Environment qualified as Environment
@@ -32,11 +34,9 @@ import System.Posix.IO.ByteString qualified as FdBS
 
 import Atelier.Effects.Conc (Conc)
 import Atelier.Effects.Daemons.PidFile (PidFile (..))
-import Atelier.FileSystem.Path (Path)
 
 import Atelier.Effects.Conc qualified as Conc
 import Atelier.FileSystem.File qualified as File
-import Atelier.FileSystem.Path qualified as Path
 
 
 data Daemons :: Effect where

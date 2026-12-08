@@ -28,11 +28,10 @@ import Effectful.Dispatch.Static
 import Effectful.Exception (trySync)
 import System.Posix.Daemon (Redirection (..))
 
+import Atelier.FileSystem.Path qualified as Path
 import System.Posix.Daemon qualified as Daemons
 
 import Atelier.Effects.Daemons.PidFile (PidFile (..))
-
-import Atelier.FileSystem.Path qualified as Path
 
 
 -- | Effect for managing detached daemon processes.

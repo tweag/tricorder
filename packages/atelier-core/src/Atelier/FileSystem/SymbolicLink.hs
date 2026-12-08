@@ -20,13 +20,6 @@ module Atelier.FileSystem.SymbolicLink
     )
 where
 
-import Effectful (Effect)
-import Effectful.FileSystem (FileSystem)
-import Prelude hiding (Any (..))
-
-import Effectful.FileSystem qualified as FileSystem
-import System.FilePath qualified as Path
-
 import Atelier.FileSystem.Path.Internal
     ( Absolute (..)
     , Any (..)
@@ -34,6 +27,12 @@ import Atelier.FileSystem.Path.Internal
     , SafePath (..)
     , UnsafePath (..)
     )
+import Effectful (Effect)
+import Effectful.FileSystem (FileSystem)
+import Prelude hiding (Any (..))
+
+import Effectful.FileSystem qualified as FileSystem
+import System.FilePath qualified as Path
 
 
 class Actions (es :: [Effect]) path where

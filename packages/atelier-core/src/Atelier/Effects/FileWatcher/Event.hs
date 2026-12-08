@@ -6,10 +6,9 @@ module Atelier.Effects.FileWatcher.Event
     )
 where
 
+import Atelier.FileSystem.Path qualified as Path
 import Data.List qualified as List
 import System.FSNotify qualified as FSN
-
-import Atelier.FileSystem.Path qualified as Path
 
 
 -- | The kind of filesystem change that triggered a watch callback.

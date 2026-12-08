@@ -39,11 +39,6 @@ module Atelier.FileSystem.Directory
     )
 where
 
-import Effectful.FileSystem (FileSystem, XdgDirectory, XdgDirectoryList)
-import Prelude hiding (Any (..))
-
-import Effectful.FileSystem qualified as FileSystem
-
 import Atelier.FileSystem.Path.Internal
     ( Absolute (..)
     , Any (..)
@@ -51,6 +46,10 @@ import Atelier.FileSystem.Path.Internal
     , SafePath (..)
     , UnsafePath (..)
     )
+import Effectful.FileSystem (FileSystem, XdgDirectory, XdgDirectoryList)
+import Prelude hiding (Any (..))
+
+import Effectful.FileSystem qualified as FileSystem
 
 
 class Actions es path where

@@ -80,9 +80,6 @@ library
       Atelier.Exception
       Atelier.FileSystem.Directory
       Atelier.FileSystem.File
-      Atelier.FileSystem.Path
-      Atelier.FileSystem.Path.Internal
-      Atelier.FileSystem.Path.Symbol
       Atelier.FileSystem.Permissions
       Atelier.FileSystem.SymbolicLink
       Atelier.Signal
@@ -124,6 +121,7 @@ library
   build-depends:
       Glob ==0.10.*
     , aeson >=2.2 && <2.4
+    , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , atelier-typed-process ==0.2.*
     , base >=4.18 && <4.23
@@ -221,6 +219,7 @@ test-suite atelier-test
   build-depends:
       aeson >=2.2 && <2.4
     , atelier-core
+    , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , base >=4.18 && <4.23
     , bytestring >=0.11 && <0.13
