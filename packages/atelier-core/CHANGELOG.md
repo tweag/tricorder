@@ -22,8 +22,6 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 - `Atelier.Effects.Daemons.PidFile`: contains the `PidFile` type from
   `Atelier.Effects.Posix.Daemons`.
 
-### Changed
-
 ### Deprecated
 
 - `Atelier.Effects.Process`: sits as a halfway measure between lifting

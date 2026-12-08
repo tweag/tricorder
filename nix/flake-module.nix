@@ -31,22 +31,18 @@ in
       flake = config.legacyPackages.flakes.${config.ghc.names.default};
     in
     {
-      _module.args.pkgs =
-        let
-          nixpkgs = if system == "x86_64-darwin" then inputs.nixpkgs-2605 else inputs.nixpkgs;
-        in
-        import nixpkgs {
-          inherit system;
-          overlays = [ inputs.haskell-nix.overlay ];
-          config = inputs.haskell-nix.config // {
-            allowUnfreePredicate =
-              pkg:
-              (inputs.haskell-nix.config.allowUnfreePredicate or (_: false)) pkg
-              || builtins.elem (inputs.nixpkgs.lib.getName pkg) [
-                "ghc-toolchain-lib-ghc-toolchain"
-              ];
-          };
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        overlays = [ inputs.haskell-nix.overlay ];
+        config = inputs.haskell-nix.config // {
+          allowUnfreePredicate =
+            pkg:
+            (inputs.haskell-nix.config.allowUnfreePredicate or (_: false)) pkg
+            || builtins.elem (inputs.nixpkgs.lib.getName pkg) [
+              "ghc-toolchain-lib-ghc-toolchain"
+            ];
         };
+      };
 
       cabalProject = lib.genAttrs config.ghc.names.all (compiler-nix-name: {
         inherit compiler-nix-name;

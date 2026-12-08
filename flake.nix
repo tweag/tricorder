@@ -16,11 +16,6 @@
   inputs = {
     haskell-nix.url = "github:ican-group/haskell.nix";
     nixpkgs.follows = "haskell-nix/nixpkgs-unstable";
-    # nixpkgs unstable (26.11) dropped x86_64-darwin, and `eachSystem` below
-    # evaluates *every* supported system to collect its output names — so one
-    # unimportable system breaks `nix develop` on all of them.  Keep the last
-    # pin that supports it and use it for that system only.
-    nixpkgs-2605.follows = "haskell-nix/nixpkgs-2605";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     git-hooks = {
@@ -38,7 +33,11 @@
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = nixpkgs.lib.systems.flakeExposed;
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
       imports = [ ./nix/flake-module.nix ];
     };
 }
