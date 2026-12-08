@@ -26,6 +26,10 @@ and this project adheres to the [PVP](https://pvp.haskell.org/).
 
 - `Atelier.FileSystem.Path`: moved to separate package `atelier-path`.
 - `Atelier.FileSystem.Path.Symbol`: moved to separate package `atelier-path`.
+- `Atelier.FileSystem.File`: moved to separate package `atelier-filesystem`.
+- `Atelier.FileSystem.Directory`: moved to separate package `atelier-filesystem`.
+- `Atelier.FileSystem.SymbolicLink`: moved to separate package `atelier-filesystem`.
+- `Atelier.FileSystem.Permissions`: moved to separate package `atelier-filesystem`.
 
 ### Deprecated
 

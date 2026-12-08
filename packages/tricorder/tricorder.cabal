@@ -188,6 +188,7 @@ library tricorder-internal
     , Glob ==0.10.*
     , aeson >=2.2 && <2.4
     , atelier-core ==1.2.*
+    , atelier-filesystem ==1.2.*
     , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , atelier-typed-process ==0.2.*
@@ -414,6 +415,7 @@ test-suite tricorder-test
       Cabal-syntax >=3.12 && <3.17
     , aeson >=2.2 && <2.4
     , atelier-core ==1.2.*
+    , atelier-filesystem ==1.2.*
     , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , atelier-typed-process ==0.2.*

@@ -78,10 +78,6 @@ library
       Atelier.Effects.Timeout
       Atelier.Effects.Yield
       Atelier.Exception
-      Atelier.FileSystem.Directory
-      Atelier.FileSystem.File
-      Atelier.FileSystem.Permissions
-      Atelier.FileSystem.SymbolicLink
       Atelier.Signal
       Atelier.Time
       Atelier.Types.HttpApiDataReadShow
@@ -121,6 +117,7 @@ library
   build-depends:
       Glob ==0.10.*
     , aeson >=2.2 && <2.4
+    , atelier-filesystem ==1.2.*
     , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , atelier-typed-process ==0.2.*
@@ -219,6 +216,7 @@ test-suite atelier-test
   build-depends:
       aeson >=2.2 && <2.4
     , atelier-core
+    , atelier-filesystem ==1.2.*
     , atelier-path ==0.1.*
     , atelier-prelude ==0.4.*
     , base >=4.18 && <4.23

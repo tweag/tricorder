@@ -47,6 +47,7 @@ in
     ++ depList [
       "Glob"
       "aeson"
+      "atelier-filesystem"
       "atelier-path"
       "atelier-prelude"
       "atelier-typed-process"
@@ -102,6 +103,7 @@ in
       ]
       ++ depList [
         "aeson"
+        "atelier-filesystem"
         "atelier-path"
         "atelier-prelude"
         "bytestring"
