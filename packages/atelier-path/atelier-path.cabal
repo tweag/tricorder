@@ -8,7 +8,7 @@ name:           atelier-path
 version:        0.1.0.0
 synopsis:       Typed, distinct paths for disambiguating between absolute and relative paths, for use with Effectful
 description:    Stricter types over FilePath to better distinguish between absolute and relative paths for the situations that need it, for use with the Effectful effect system.
-category:       System
+category:       Atelier
 homepage:       https://github.com/tweag/tricorder#readme
 bug-reports:    https://github.com/tweag/tricorder/issues
 author:         Christian Georgii

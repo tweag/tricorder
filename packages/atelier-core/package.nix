@@ -8,7 +8,7 @@ in
   synopsis = "Foundational Effectful-based effects and utilities";
   description = "Core effects and utilities for effect-based applications, built on Effectful — part of the atelier toolkit.";
   github = "tweag/tricorder";
-  category = "Control";
+  category = "Atelier";
 
   extra-doc-files = [
     "CHANGELOG.md"

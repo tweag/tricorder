@@ -12,7 +12,7 @@ in
     [tricorder-mcp](https://hackage.haskell.org/package/tricorder-mcp).
   '';
   github = "tweag/tricorder";
-  category = "Development";
+  category = "Tricorder";
   extra-doc-files = [
     "README.md"
     "CHANGELOG.md"

@@ -8,7 +8,7 @@ name:           atelier-typed-process
 version:        0.2.13.0
 synopsis:       typed-process lifted for use with effectful
 description:    Lifted functions from `typed-process` to use with the `effectful` effect system.
-category:       System
+category:       Atelier
 homepage:       https://github.com/tweag/tricorder#readme
 bug-reports:    https://github.com/tweag/tricorder/issues
 author:         Christian Georgii

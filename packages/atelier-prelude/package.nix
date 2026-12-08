@@ -9,7 +9,7 @@ in
   description = "A custom prelude based on relude, adapted for Effectful — part of the atelier toolkit.";
   github = "tweag/tricorder";
   homepage = "https://github.com/tweag/tricorder/tree/main/atelier-prelude";
-  category = "Prelude";
+  category = "Atelier";
   extra-doc-files = [
     "CHANGELOG.md"
     "README.md"
