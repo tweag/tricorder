@@ -24,6 +24,15 @@ jobs:
     with:
       package-name: atelier-prelude
 
+  release-hackage-atelier-path:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+      - checks
+      - release-hackage-atelier-prelude
+    secrets: inherit
+    with:
+      package-name: atelier-path
+
   release-hackage-atelier-typed-process:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
