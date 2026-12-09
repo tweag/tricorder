@@ -52,6 +52,16 @@ jobs:
     with:
       package-name: atelier-filesystem
 
+  release-hackage-atelier-daemons:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+      - checks
+      - release-hackage-atelier-prelude
+      - release-hackage-atelier-path
+    secrets: inherit
+    with:
+      package-name: atelier-daemons
+
   release-hackage-atelier-typed-process:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
