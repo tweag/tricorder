@@ -37,23 +37,6 @@ library
       Paths_atelier_time_units_json
   hs-source-dirs:
       src
-  default-extensions:
-      BlockArguments
-      DataKinds
-      DeriveAnyClass
-      DerivingStrategies
-      DerivingVia
-      DuplicateRecordFields
-      FlexibleContexts
-      GADTs
-      LambdaCase
-      MultiWayIf
-      OverloadedLabels
-      OverloadedRecordDot
-      OverloadedStrings
-      StrictData
-      TemplateHaskell
-      TypeFamilies
   ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations
   build-depends:
       aeson >=2.2 && <2.4
@@ -63,31 +46,14 @@ library
   if impl(GHC >= 9.8)
     ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
 
-test-suite atelier-test
+test-suite atelier-time-units-json-test
   type: exitcode-stdio-1.0
-  main-is: Driver.hs
+  main-is: Main.hs
   other-modules:
       Unit.Data.Time.Units.JSONSpec
       Paths_atelier_time_units_json
   hs-source-dirs:
       test
-  default-extensions:
-      BlockArguments
-      DataKinds
-      DeriveAnyClass
-      DerivingStrategies
-      DerivingVia
-      DuplicateRecordFields
-      FlexibleContexts
-      GADTs
-      LambdaCase
-      MultiWayIf
-      OverloadedLabels
-      OverloadedRecordDot
-      OverloadedStrings
-      StrictData
-      TemplateHaskell
-      TypeFamilies
   ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -Wno-prepositive-qualified-module
   build-tool-depends:
       tasty-discover:tasty-discover

@@ -21,13 +21,10 @@ in
     license
     license-file
     language
-    default-extensions
     tested-with
     ;
 
-  inherit (common.options)
-    when
-    ;
+  inherit (common.options) when;
   ghc-options = common.options.warnings;
 
   dependencies = depList [
@@ -39,8 +36,8 @@ in
   library.source-dirs = "src";
 
   tests = {
-    atelier-test = {
-      main = "Driver.hs";
+    atelier-time-units-json-test = {
+      main = "Main.hs";
       source-dirs = "test";
       ghc-options = [ "-Wno-prepositive-qualified-module" ];
       build-tools = [ "tasty-discover:tasty-discover" ];

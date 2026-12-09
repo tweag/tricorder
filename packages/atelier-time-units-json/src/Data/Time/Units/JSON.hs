@@ -1,3 +1,5 @@
+{-# LANGUAGE DerivingStrategies #-}
+
 -- | Newtypes for deriving 'FromJSON' and 'ToJSON' instances from @aeson@ for
 -- 'TimeUnit' types from the @time-units@ package.
 --

@@ -1,3 +1,5 @@
+{-# LANGUAGE OverloadedStrings #-}
+
 module Unit.Data.Time.Units.JSONSpec
     ( unit_AsRawUnit_roundtrip
     , unit_AsRawUnit_outputs_raw_unit
