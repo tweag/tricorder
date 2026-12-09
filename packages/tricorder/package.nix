@@ -14,8 +14,8 @@ in
     "CHANGELOG.md"
   ];
 
+  author = common.author.original;
   inherit (common)
-    author
     maintainer
     license
     license-file

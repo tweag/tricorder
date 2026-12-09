@@ -42,8 +42,8 @@ in
     "README.md"
   ];
 
+  author = common.author.new;
   inherit (common)
-    author
     maintainer
     license
     license-file
