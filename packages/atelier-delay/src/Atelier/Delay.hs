@@ -2,6 +2,12 @@
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 
+-- |
+-- Module      : Atelier.Delay
+-- Description : Effect for delaying action using time-units types.
+-- Copyright   : (c) <Tweag> 2026
+-- License     : MIT
+-- Maintainer  : <victor.bakke@tweag.io>
 module Atelier.Delay
     ( Delay
     , wait
