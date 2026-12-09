@@ -30,7 +30,7 @@ import Atelier.FSNotify (Event, FSNotify, StopListening, WatchManager)
 import Atelier.FSNotify.Event qualified as Event
 
 
--- | Lifted 'System.FSNotify.Devel.treeExtAny'.
+-- | Lifted 'FSNotify.Devel.treeExtAny'.
 treeExtAny
     :: (FSNotify :> es)
     => WatchManager -> FilePath -> Text -> (FilePath -> Eff es ()) -> Eff es (StopListening es)
@@ -39,7 +39,7 @@ treeExtAny manager path extension action = unsafeEff \env ->
         unsafeEff_ <$> FSNotify.Devel.treeExtAny manager path extension (\fp -> unlift $ action fp)
 
 
--- | Lifted 'System.FSNotify.Devel.treeExtExists'.
+-- | Lifted 'FSNotify.Devel.treeExtExists'.
 treeExtExists
     :: (FSNotify :> es)
     => WatchManager -> FilePath -> Text -> (FilePath -> Eff es ()) -> Eff es (StopListening es)
@@ -48,16 +48,16 @@ treeExtExists manager path extension action = unsafeEff \env ->
         unsafeEff_ <$> FSNotify.Devel.treeExtExists manager path extension (\fp -> unlift $ action fp)
 
 
--- | 'System.FSNotify.Devel.doAllEvents' converted to use 'Path.Absolute'.
+-- | 'FSNotify.Devel.doAllEvents' converted to use 'Path.Absolute'.
 doAllEvents :: (Monad m) => (Path.Absolute -> m ()) -> Event -> m ()
 doAllEvents f = FSNotify.Devel.doAllEvents (f . Path.Internal.UnsafeMkAbsolute) . Event.toFSNotifyEvent
 
 
--- | 'System.FSNotify.Devel.allEvents' converted to use 'Path.Absolute'.
+-- | 'FSNotify.Devel.allEvents' converted to use 'Path.Absolute'.
 allEvents :: (Path.Absolute -> Bool) -> Event -> Bool
 allEvents p = FSNotify.Devel.allEvents (p . Path.Internal.UnsafeMkAbsolute) . Event.toFSNotifyEvent
 
 
--- | 'System.FSNotify.Devel.existsEvents' converted to use 'Path.Absolute'.
+-- | 'FSNotify.Devel.existsEvents' converted to use 'Path.Absolute'.
 existsEvents :: (Path.Absolute -> Bool) -> Event -> Bool
 existsEvents p = FSNotify.Devel.existsEvents (p . Path.Internal.UnsafeMkAbsolute) . Event.toFSNotifyEvent
