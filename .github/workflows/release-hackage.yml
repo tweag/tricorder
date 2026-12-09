@@ -61,6 +61,16 @@ jobs:
     secrets: inherit
     with:
       package-name: atelier-daemons
+  release-hackage-atelier-fsnotify:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+    - checks
+    - release-hackage-atelier-path
+    - release-hackage-atelier-prelude
+    if: ${{ !failure() && needs.checks.result == 'success' }}
+    secrets: inherit
+    with:
+      package-name: atelier-fsnotify
   release-hackage-atelier-time-units-json:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:
