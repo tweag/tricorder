@@ -17,6 +17,7 @@
 
         buildInputs = [
           config.packages.nix-hpack
+          config.packages.gen-release-workflow
           pkgs.nixfmt
           pkgs.tagref
         ];

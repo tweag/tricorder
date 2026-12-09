@@ -86,6 +86,14 @@
           entry = "${self'.packages.nix-hpack}/bin/nix-hpack";
           pass_filenames = false;
         };
+        # The release workflow's `needs` are derived from the packages'
+        # `package.nix` dependencies; fail if the checked-in workflow has drifted.
+        gen-release-workflow = {
+          enable = true;
+          files = "((^|/)package\\.nix$)|((^|/)nix/package/.*\\.nix$)|(release-hackage\\.yml$)|(release-workflow\\.nu$)";
+          entry = "${self'.packages.gen-release-workflow}/bin/gen-release-workflow";
+          pass_filenames = false;
+        };
         # Validate tagref cross-references (no dangling refs / duplicate tags).
         tagref = {
           enable = true;
@@ -131,6 +139,17 @@
               # symlinkJoin.
               mkdir -p "$out"
               touch "$out/cabal-check-ok"
+            '';
+        release-workflow-up-to-date =
+          pkgs.runCommand "release-workflow-up-to-date"
+            {
+              nativeBuildInputs = [ self'.packages.gen-release-workflow ];
+            }
+            ''
+              cd "${../.}"
+              gen-release-workflow --check
+              mkdir -p "$out"
+              echo "ok" > "$out/check"
             '';
         unused-constraints =
           pkgs.runCommand "unused-constraints"
