@@ -28,7 +28,8 @@ let
   ];
 in
 {
-  author = "Christian Georgii";
+  author.original = "Christian Georgii";
+  author.new = "Victor Nascimento Bakke";
   maintainer = "victor.bakke@tweag.io";
   license = "MIT";
   license-file = "LICENSE";
