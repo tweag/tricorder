@@ -55,6 +55,7 @@ in
 
       packages = flake.packages // {
         nix-hpack = pkgs.callPackage ./package/nix-hpack.nix { };
+        gen-release-workflow = pkgs.callPackage ./package/gen-release-workflow.nix { };
         default = self'.packages.tricorder;
         tricorder = self'.packages."tricorder:exe:tricorder";
         tricorder-mcp = self'.packages."tricorder-mcp:exe:tricorder-mcp";
