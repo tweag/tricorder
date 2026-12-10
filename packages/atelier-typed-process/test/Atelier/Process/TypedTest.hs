@@ -8,14 +8,14 @@
 -- when they take callbacks.
 module Atelier.Process.TypedTest (test_Typed) where
 
-import Control.Exception (SomeException)
-import Effectful (Eff, IOE, liftIO, runEff, (:>))
+import Effectful (IOE, runEff)
 import Effectful.Concurrent (runConcurrent)
 import Effectful.Concurrent.STM (atomically)
 import Effectful.Exception (throwIO, try)
 import Effectful.Reader.Static (ask, runReader)
 import Effectful.State.Static.Local (State, execState, get, modify, put, runState)
 import System.IO (hClose, hGetContents, hPutStr)
+import System.IO.Error (userError)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit
 

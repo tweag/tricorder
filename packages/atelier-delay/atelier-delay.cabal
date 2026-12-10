@@ -1,27 +1,28 @@
 cabal-version: 1.18
 
--- This file has been generated from package.yaml by hpack version 0.38.3.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
 name:           atelier-delay
 version:        0.0.0.0
 synopsis:       Effectful Delay effect using time-units
-description:    `threadDelay`-like effect for using `time-units` types when waiting with `effectful`.
+description:    `threadDelay`-like effect for using `time-units` types when waiting with
+                `effectful`.
 category:       Atelier
-homepage:       https://github.com/tweag/tricorder#readme
+homepage:       https://github.com/tweag/tricorder
 bug-reports:    https://github.com/tweag/tricorder/issues
-author:         Victor Nascimento Bakke
-maintainer:     victor.bakke@tweag.io
+author:         Victor Nascimento Bakke <victor.bakke@tweag.io>
+maintainer:     Victor Nascimento Bakke <victor.bakke@tweag.io>
+copyright:      ©2026 Tweag
 license:        MIT
 license-file:   LICENSE
 build-type:     Simple
 tested-with:
-    GHC == 9.14.1
-  , GHC == 9.6.7
-  , GHC == 9.8.4
-  , GHC == 9.10.3
-  , GHC == 9.12.4
+    GHC == 9.6
+  , GHC == 9.8
+  , GHC == 9.10
+  , GHC == 9.12
 extra-doc-files:
     CHANGELOG.md
     README.md
@@ -36,10 +37,10 @@ library
   other-modules:
       Paths_atelier_delay
   hs-source-dirs:
-      src
+      lib
   ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations
   build-depends:
-      base >=4.18 && <4.23
+      base ==4.*
     , effectful ==2.7.*
     , effectful-core ==2.7.*
     , time-units ==1.0.*
@@ -55,15 +56,16 @@ test-suite atelier-delay-test
       Paths_atelier_delay
   hs-source-dirs:
       test
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -Wno-prepositive-qualified-module
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -Wno-prepositive-qualified-module -threaded -rtsopts -with-rtsopts=-N
   build-tool-depends:
       tasty-discover:tasty-discover
   build-depends:
       atelier-delay
-    , base >=4.18 && <4.23
+    , base ==4.*
     , effectful ==2.7.*
     , effectful-core ==2.7.*
     , tasty ==1.5.*
+    , tasty-discover ==5.2.*
     , tasty-hunit >=0.10.2 && <0.11
     , time-units ==1.0.*
   default-language: GHC2021

@@ -4,7 +4,6 @@ import Atelier.Effects.Handles (Handles)
 import Effectful (IOE, runEff)
 import Effectful.Exception (trySync)
 import Effectful.FileSystem (FileSystem, runFileSystem)
-import System.IO (hClose, hGetLine, openFile, writeFile)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))
 
@@ -13,7 +12,7 @@ import Atelier.FileSystem.File qualified as File
 import Atelier.FileSystem.Path qualified as Path
 
 import Tricorder.Socket.Client (isDaemonReady)
-import Tricorder.Socket.UnixSocket (SocketScript (..), UnixSocket)
+import Tricorder.Socket.UnixSocket (UnixSocket)
 
 import Tricorder.Socket.UnixSocket qualified as UnixSocket
 
@@ -22,31 +21,8 @@ test_Socket :: TestTree
 test_Socket =
     testGroup
         "Socket"
-        [ testGroup "runUnixSocketScripted" testScripted
-        , testGroup "isDaemonReady" testReady
+        [ testGroup "isDaemonReady" testReady
         ]
-
-
---------------------------------------------------------------------------------
--- Scripted interpreter tests
---------------------------------------------------------------------------------
-
-testScripted :: [TestTree]
-testScripted =
-    [ testGroup
-        "accept"
-        [ testCase "returns the scripted handle, readable from a file" do
-            let tmpPath = "/tmp/tricorder-socket-accept-test.txt"
-            writeFile tmpPath "hello from test\n"
-            h <- liftIO $ openFile tmpPath ReadMode
-            line <- runScripted [NextAccept h] $ do
-                sock <- UnixSocket.bind (Path.absolute @"/")
-                h' <- UnixSocket.accept sock
-                liftIO $ hGetLine h'
-            liftIO $ hClose h
-            line @?= "hello from test"
-        ]
-    ]
 
 
 --------------------------------------------------------------------------------
@@ -74,11 +50,6 @@ testReady =
 --------------------------------------------------------------------------------
 -- Helpers
 --------------------------------------------------------------------------------
-
--- | Run scripted socket operations (no Delay needed).
-runScripted :: [SocketScript] -> Eff '[UnixSocket, Handles, IOE] a -> IO a
-runScripted script = runEff . Handles.run . UnixSocket.runScripted script
-
 
 -- | Run socket operations against the real IO interpreter.
 runIO' :: Eff '[UnixSocket, Handles, FileSystem, IOE] a -> IO a

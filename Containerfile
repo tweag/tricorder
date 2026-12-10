@@ -1,8 +1,30 @@
-# This is an example container image to demonstrate how to use tricorder from
-# within a container.
-FROM docker.io/haskell:9-slim
+FROM glcr.b-data.ch/ghc/ghc-musl:9.12.2 as platform
 MAINTAINER Victor victor.bakke@tweag.io
 WORKDIR /src
-RUN cabal update && cabal install tricorder
-ENTRYPOINT ["/root/.local/bin/tricorder"]
-CMD ["--help"]
+RUN cabal update
+COPY ./packages packages
+COPY ./cabal.project cabal.project
+
+FROM platform AS tricorder-static
+RUN cabal build tricorder:exe:tricorder \
+  --only-dependencies \
+  --enable-optimization=2
+RUN cabal install tricorder:exe:tricorder \
+  --enable-executable-static \
+  --disable-executable-dynamic \
+  --enable-optimization=2 \
+  --enable-executable-stripping \
+  --installdir=/out
+
+FROM platform AS tricorder-mcp-static
+RUN cabal build tricorder-mcp:exe:tricorder-mcp \
+  --only-dependencies \
+  --enable-optimization=2
+RUN cabal install tricorder-mcp:exe:tricorder-mcp \
+  --enable-executable-static \
+  --disable-executable-dynamic \
+  --enable-optimization=2 \
+  --enable-executable-stripping \
+  --installdir=/out
+
+FROM tricorder-static AS main
