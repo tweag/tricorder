@@ -6,7 +6,7 @@ let
     "9.10.3"
     "9.12.4"
   ];
-  ghc-versions = [ default-ghc-version ] ++ additional-ghc-versions;
+  ghc-versions = additional-ghc-versions ++ [ default-ghc-version ];
 
   # Missed-specialisation warnings fire on imported overloaded functions (e.g.
   # realToFrac, Data.Fixed instances, prometheus exporters) that we can't
@@ -29,8 +29,8 @@ let
 in
 {
   author.original = "Christian Georgii";
-  author.new = "Victor Nascimento Bakke";
-  maintainer = "victor.bakke@tweag.io";
+  author.new = "Victor Nascimento Bakke <victor.bakke@tweag.io>";
+  maintainer = "Victor Nascimento Bakke <victor.bakke@tweag.io>";
   license = "MIT";
   license-file = "LICENSE";
   language = "GHC2021";

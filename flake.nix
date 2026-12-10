@@ -14,9 +14,9 @@
   };
 
   inputs = {
-    haskell-nix.url = "github:ican-group/haskell.nix";
-    nixpkgs.follows = "haskell-nix/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    hix.url = "github:tek/hix";
 
     git-hooks = {
       url = "github:cachix/git-hooks.nix";

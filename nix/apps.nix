@@ -12,10 +12,10 @@
     in
     {
       apps = {
-        tricorder = {
-          type = "app";
-          program = "${self'.packages.tricorder}/bin/tricorder";
-        };
+        # tricorder = {
+        #   type = "app";
+        #   program = "${self'.packages.tricorder}/bin/tricorder";
+        # };
 
         # Weeder: detects unused code
         weeder = {
