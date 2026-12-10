@@ -14,15 +14,22 @@
   };
 
   inputs = {
-    haskell-nix.url = "github:ican-group/haskell.nix";
-    nixpkgs.follows = "haskell-nix/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
-
+    hix = {
+      url = "github:tek/hix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    flaketilities = {
+      url = "github:Gipphe/flaketilities";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-root.url = "github:srid/flake-root";
+    import-tree.url = "github:denful/import-tree";
   };
 
   outputs =
@@ -33,11 +40,11 @@
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [ (inputs.import-tree ./modules) ];
       systems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      imports = [ ./nix/flake-module.nix ];
     };
 }
