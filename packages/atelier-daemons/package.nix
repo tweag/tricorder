@@ -60,4 +60,29 @@ in
       }
     ];
   };
+
+  tests.atelier-daemons-test = {
+    main = "Main.hs";
+    source-dirs = "test";
+    inherit (common) default-extensions;
+    ghc-options = [ "-Wno-prepositive-qualified-module" ];
+    build-tools = [ "tasty-discover:tasty-discover" ];
+    dependencies = [
+      baseWithoutPrelude
+      "atelier-daemons"
+    ]
+    ++ depList [
+      "atelier-path"
+      "atelier-prelude"
+      "directory"
+      "effectful"
+      "effectful-core"
+      "effectful-plugin"
+      "filepath"
+      "process"
+      "tasty"
+      "tasty-discover"
+      "tasty-hunit"
+    ];
+  };
 }

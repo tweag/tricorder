@@ -65,3 +65,58 @@ library
         windows
     build-depends:
         Win32 ==2.14.*
+
+test-suite atelier-daemons-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Unit.Atelier.Daemons.PidFileSpec
+      Unit.Atelier.Daemons.Support
+      Unit.Atelier.DaemonsSpec
+      Paths_atelier_daemons
+  autogen-modules:
+      Paths_atelier_daemons
+  hs-source-dirs:
+      test
+  default-extensions:
+      BlockArguments
+      DataKinds
+      DeriveAnyClass
+      DerivingStrategies
+      DerivingVia
+      DuplicateRecordFields
+      FlexibleContexts
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedLabels
+      OverloadedRecordDot
+      OverloadedStrings
+      StrictData
+      TemplateHaskell
+      TypeFamilies
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded -Wno-prepositive-qualified-module
+  build-tool-depends:
+      tasty-discover:tasty-discover
+  build-depends:
+      atelier-daemons
+    , atelier-filesystem ==1.2.*
+    , atelier-path ==0.1.*
+    , atelier-prelude ==0.4.*
+    , base >=4.18 && <4.23
+    , directory ==1.3.*
+    , effectful ==2.7.*
+    , effectful-core ==2.7.*
+    , effectful-plugin ==2.2.*
+    , effectful-th ==1.0.*
+    , filepath >=1.4 && <1.6
+    , process ==1.6.*
+    , tasty ==1.5.*
+    , tasty-discover ==5.2.*
+    , tasty-hunit >=0.10.2 && <0.11
+    , typed-process ==0.2.*
+  mixins:
+      base hiding (Prelude)
+  default-language: GHC2021
+  if impl(GHC >= 9.8)
+    ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
