@@ -36,4 +36,22 @@ in
   ];
 
   library.source-dirs = "src";
+
+  tests.atelier-delay-test = {
+    main = "Main.hs";
+    source-dirs = "test";
+    ghc-options = [ "-Wno-prepositive-qualified-module" ];
+    build-tools = [ "tasty-discover:tasty-discover" ];
+    dependencies = [
+      "atelier-delay"
+    ]
+    ++ depList [
+      "base"
+      "effectful"
+      "effectful-core"
+      "tasty"
+      "tasty-hunit"
+      "time-units"
+    ];
+  };
 }
