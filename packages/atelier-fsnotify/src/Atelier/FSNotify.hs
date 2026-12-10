@@ -83,18 +83,19 @@ data instance StaticRep FSNotify = FSNotify
 type EventChannel = Chan Event
 
 
--- | 'System.FSNotify.Action' lifted to 'Eff'.
+-- | Lifted 'FSNotify.Action'.
 type Action es = Event -> Eff es ()
 
 
--- | 'System.FSNotify.ActionPredicate' using this module's 'Event'.
+-- | 'FSNotify.ActionPredicate' using this module's 'Event'.
 type ActionPredicate = Event -> Bool
 
 
--- | 'System.FSNotify.StopListening' lifted to 'Eff'.
+-- | Lifted 'FSNotify.StopListening'.
 type StopListening es = Eff es ()
 
 
+-- | Lifted 'FSNotify.withManager'.
 withManager :: (FSNotify :> es) => (FSNotify.WatchManager -> Eff es a) -> Eff es a
 withManager act = do
     FSNotify <- getStaticRep
@@ -103,18 +104,21 @@ withManager act = do
             FSNotify.withManager (unlift . act)
 
 
+-- | Lifted 'FSNotify.startManager'.
 startManager :: (FSNotify :> es) => Eff es FSNotify.WatchManager
 startManager = do
     FSNotify <- getStaticRep
     unsafeEff_ $ FSNotify.startManager
 
 
+-- | Lifted 'FSNotify.stopManager'.
 stopManager :: (FSNotify :> es) => FSNotify.WatchManager -> Eff es ()
 stopManager manager = do
     FSNotify <- getStaticRep
     unsafeEff_ $ FSNotify.stopManager manager
 
 
+-- | Lifted 'FSNotify.withManagerConf'.
 withManagerConf
     :: (FSNotify :> es) => FSNotify.WatchConfig -> (FSNotify.WatchManager -> Eff es a) -> Eff es a
 withManagerConf conf act = do
@@ -124,12 +128,14 @@ withManagerConf conf act = do
             FSNotify.withManagerConf conf (unlift . act)
 
 
+-- | Lifted 'FSNotify.startManagerConf'.
 startManagerConf :: (FSNotify :> es) => FSNotify.WatchConfig -> Eff es FSNotify.WatchManager
 startManagerConf config = do
     FSNotify <- getStaticRep
     unsafeEff_ $ FSNotify.startManagerConf config
 
 
+-- | Lifted 'FSNotify.watchDir'.
 watchDir
     :: (FSNotify :> es)
     => FSNotify.WatchManager
@@ -149,6 +155,7 @@ watchDir watchManager filePath actionPredicate action = do
                     (unlift . action . Event.fromFSNotifyEvent)
 
 
+-- | Lifted 'FSNotify.watchDirChan'.
 watchDirChan
     :: (FSNotify :> es)
     => FSNotify.WatchManager
@@ -174,6 +181,7 @@ watchDirChan watchManager filePath actionPredicate eventChannel = do
             Concurrent.killThread thread
 
 
+-- | Lifted 'FSNotify.watchTree'.
 watchTree
     :: (FSNotify :> es)
     => FSNotify.WatchManager
@@ -193,6 +201,7 @@ watchTree watchManager filePath actionPredicate action = do
                     (unlift . action . Event.fromFSNotifyEvent)
 
 
+-- | Lifted 'FSNotify.watchTreeChan'.
 watchTreeChan
     :: (FSNotify :> es)
     => FSNotify.WatchManager
