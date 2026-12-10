@@ -16,6 +16,7 @@ import Effectful.Exception (throwIO, try)
 import Effectful.Reader.Static (ask, runReader)
 import Effectful.State.Static.Local (State, execState, get, modify, put, runState)
 import System.IO (hClose, hGetContents, hPutStr)
+import System.IO.Error (userError)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit
 

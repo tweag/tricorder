@@ -6,11 +6,9 @@
 > ```nix
 > nixConfig = {
 >   extra-substituters = [
->     "https://cache.iog.io"
 >     "https://tweag-tricorder.cachix.org"
 >   ];
 >   extra-trusted-public-keys = [
->     "hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ="
 >     "tweag-tricorder.cachix.org-1:PbwYPJ9gF8Wns14ai0sHK3iblqFd5YUrj0zEzGsJ/wg="
 >   ];
 > };
@@ -22,7 +20,7 @@
 nix run --accept-flake-config github:tweag/tricorder -- ui
 ```
 
-`--accept-flake-config` tells Nix to use the binary caches declared in this
+`--accept-flake-config` tells Nix to use the binary cache declared in this
 flake. Without it, Nix will build the entire Haskell toolchain from source.
 
 ## Dev shell

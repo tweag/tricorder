@@ -1,36 +1,43 @@
 cabal-version: 2.0
 
--- This file has been generated from package.yaml by hpack version 0.38.3.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
-name:            tricorder
-version:         1.1.1.0
-synopsis:        Continuous Haskell build status, diagnostics, and tests via a shared daemon
-description:     tricorder rebuilds your Haskell project continuously and surfaces build status, diagnostics, test results, and documentation - for developers and LLM coding agents. Like ghcid and ghciwatch it reloads on every change, but builds run in a background daemon so multiple clients (an interactive TUI, a status CLI, an agent skill) share a single build state without triggering redundant rebuilds. It discovers components across multi-package cabal.project workspaces automatically and ships context-friendly output for agentic use via the CLI.
-category:        Development
-homepage:        https://github.com/tweag/tricorder#readme
-bug-reports:     https://github.com/tweag/tricorder/issues
-author:          Christian Georgii
-maintainer:      victor.bakke@tweag.io
-license:         MIT
-license-file:    LICENSE
-build-type:      Simple
+name:           tricorder
+version:        1.1.1.0
+synopsis:       Continuous Haskell build status, diagnostics, and tests via a shared daemon
+description:    tricorder rebuilds your Haskell project continuously and surfaces build
+                status, diagnostics, test results, and documentation - for developers and
+                LLM coding agents. Like ghcid and ghciwatch it reloads on every change,
+                but builds run in a background daemon so multiple clients (an interactive
+                TUI, a status CLI, an agent skill) share a single build state without
+                triggering redundant rebuilds. It discovers components across
+                multi-package cabal.project workspaces automatically and ships
+                context-friendly output for agentic use via the CLI.
+category:       DevelopmentAtelier
+homepage:       https://github.com/tweag/tricorder
+bug-reports:    https://github.com/tweag/tricorder/issues
+author:         Christian Georgii
+maintainer:     Victor Nascimento Bakke <victor.bakke@tweag.io>
+copyright:      ©2026 Tweag
+license:        MIT
+license-file:   LICENSE
+build-type:     Simple
 tested-with:
-    GHC == 9.14.1
-  , GHC == 9.6.7
-  , GHC == 9.8.4
-  , GHC == 9.10.3
-  , GHC == 9.12.4
+    GHC == 9.6
+  , GHC == 9.8
+  , GHC == 9.10
+  , GHC == 9.12
 extra-doc-files:
-    README.md
     CHANGELOG.md
+    README.md
 
 source-repository head
   type: git
   location: https://github.com/tweag/tricorder
 
-library tricorder-internal
+library
   exposed-modules:
       Tricorder.Build.ByteSize
       Tricorder.Build.Changes
@@ -163,7 +170,7 @@ library tricorder-internal
   autogen-modules:
       Paths_tricorder
   hs-source-dirs:
-      src
+      lib
   default-extensions:
       BlockArguments
       DataKinds
@@ -181,19 +188,19 @@ library tricorder-internal
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin
   build-depends:
       Cabal >=3.12 && <3.17
     , Cabal-syntax >=3.12 && <3.17
     , Glob ==0.10.*
     , aeson >=2.2 && <2.4
-    , atelier-core ==1.2.*
-    , atelier-filesystem ==1.2.*
-    , atelier-path ==0.1.*
-    , atelier-prelude ==0.4.*
-    , atelier-typed-process ==0.2.*
+    , atelier-core >=1.2.0.0 && <1.3
+    , atelier-filesystem >=1.2.0.0 && <1.3
+    , atelier-path >=0.1.0.0 && <0.2
+    , atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process >=0.2.13.0 && <0.3
     , autodocodec >=0.6 && <0.8
-    , base >=4.18 && <4.23
+    , base ==4.*
     , brick ==3.1.*
     , bytestring >=0.11 && <0.13
     , casing ==0.1.*
@@ -220,50 +227,12 @@ library tricorder-internal
     , text ==2.1.*
     , time >=1.12 && <1.17
     , time-units ==1.0.*
-    , tricorder-types ==1.2.*
+    , tricorder-types >=1.2.0.0 && <1.3
     , unix ==2.8.*
     , vty >=6.5 && <6.8
     , vty-crossplatform ==0.5.*
     , yaml ==0.11.*
     , zlib ==0.7.*
-  mixins:
-      base hiding (Prelude)
-  default-language: GHC2021
-  if impl(GHC >= 9.8)
-    ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
-
-executable help
-  main-is: Main.hs
-  other-modules:
-      Paths_tricorder
-  autogen-modules:
-      Paths_tricorder
-  hs-source-dirs:
-      help
-  default-extensions:
-      BlockArguments
-      DataKinds
-      DeriveAnyClass
-      DerivingStrategies
-      DerivingVia
-      DuplicateRecordFields
-      FlexibleContexts
-      GADTs
-      LambdaCase
-      MultiWayIf
-      OverloadedLabels
-      OverloadedRecordDot
-      OverloadedStrings
-      StrictData
-      TemplateHaskell
-      TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded "-with-rtsopts=-N -T"
-  build-depends:
-      atelier-prelude ==0.4.*
-    , base >=4.18 && <4.23
-    , effectful-core ==2.7.*
-    , effectful-plugin ==2.2.*
-    , tricorder-internal
   mixins:
       base hiding (Prelude)
   default-language: GHC2021
@@ -295,13 +264,52 @@ executable tricorder
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded "-with-rtsopts=-N -T"
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      atelier-prelude ==0.4.*
-    , base >=4.18 && <4.23
+      Cabal >=3.12 && <3.17
+    , Cabal-syntax >=3.12 && <3.17
+    , Glob ==0.10.*
+    , aeson >=2.2 && <2.4
+    , atelier-core >=1.2.0.0 && <1.3
+    , atelier-filesystem >=1.2.0.0 && <1.3
+    , atelier-path >=0.1.0.0 && <0.2
+    , atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process >=0.2.13.0 && <0.3
+    , autodocodec >=0.6 && <0.8
+    , base ==4.*
+    , brick ==3.1.*
+    , bytestring >=0.11 && <0.13
+    , casing ==0.1.*
+    , containers >=0.6 && <0.9
+    , data-default ==0.8.*
+    , directory ==1.3.*
+    , effectful ==2.7.*
     , effectful-core ==2.7.*
     , effectful-plugin ==2.2.*
-    , tricorder-internal
+    , effectful-th ==1.0.*
+    , filepath >=1.4 && <1.6
+    , hashable ==1.5.*
+    , megaparsec >=9.7 && <9.9
+    , mtl ==2.3.*
+    , network ==3.2.*
+    , optparse-applicative ==0.19.*
+    , process ==1.6.*
+    , regex-tdfa >=1.3.2.5 && <1.4
+    , relude ==1.2.*
+    , req >=3.13.4 && <3.14
+    , stm ==2.5.*
+    , tar >=0.6 && <0.8
+    , template-haskell >=2.20 && <2.25
+    , text ==2.1.*
+    , time >=1.12 && <1.17
+    , time-units ==1.0.*
+    , tricorder
+    , tricorder-types >=1.2.0.0 && <1.3
+    , unix ==2.8.*
+    , vty >=6.5 && <6.8
+    , vty-crossplatform ==0.5.*
+    , yaml ==0.11.*
+    , zlib ==0.7.*
   mixins:
       base hiding (Prelude)
   default-language: GHC2021
@@ -333,13 +341,129 @@ executable tricorder-daemon
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded "-with-rtsopts=-N -T"
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      atelier-prelude ==0.4.*
-    , base >=4.18 && <4.23
+      Cabal >=3.12 && <3.17
+    , Cabal-syntax >=3.12 && <3.17
+    , Glob ==0.10.*
+    , aeson >=2.2 && <2.4
+    , atelier-core >=1.2.0.0 && <1.3
+    , atelier-filesystem >=1.2.0.0 && <1.3
+    , atelier-path >=0.1.0.0 && <0.2
+    , atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process >=0.2.13.0 && <0.3
+    , autodocodec >=0.6 && <0.8
+    , base ==4.*
+    , brick ==3.1.*
+    , bytestring >=0.11 && <0.13
+    , casing ==0.1.*
+    , containers >=0.6 && <0.9
+    , data-default ==0.8.*
+    , directory ==1.3.*
+    , effectful ==2.7.*
     , effectful-core ==2.7.*
     , effectful-plugin ==2.2.*
-    , tricorder-internal
+    , effectful-th ==1.0.*
+    , filepath >=1.4 && <1.6
+    , hashable ==1.5.*
+    , megaparsec >=9.7 && <9.9
+    , mtl ==2.3.*
+    , network ==3.2.*
+    , optparse-applicative ==0.19.*
+    , process ==1.6.*
+    , regex-tdfa >=1.3.2.5 && <1.4
+    , relude ==1.2.*
+    , req >=3.13.4 && <3.14
+    , stm ==2.5.*
+    , tar >=0.6 && <0.8
+    , template-haskell >=2.20 && <2.25
+    , text ==2.1.*
+    , time >=1.12 && <1.17
+    , time-units ==1.0.*
+    , tricorder
+    , tricorder-types >=1.2.0.0 && <1.3
+    , unix ==2.8.*
+    , vty >=6.5 && <6.8
+    , vty-crossplatform ==0.5.*
+    , yaml ==0.11.*
+    , zlib ==0.7.*
+  mixins:
+      base hiding (Prelude)
+  default-language: GHC2021
+  if impl(GHC >= 9.8)
+    ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
+
+executable tricorder-help
+  main-is: Main.hs
+  other-modules:
+      Paths_tricorder
+  autogen-modules:
+      Paths_tricorder
+  hs-source-dirs:
+      help
+  default-extensions:
+      BlockArguments
+      DataKinds
+      DeriveAnyClass
+      DerivingStrategies
+      DerivingVia
+      DuplicateRecordFields
+      FlexibleContexts
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedLabels
+      OverloadedRecordDot
+      OverloadedStrings
+      StrictData
+      TemplateHaskell
+      TypeFamilies
+  ghc-options: -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      Cabal >=3.12 && <3.17
+    , Cabal-syntax >=3.12 && <3.17
+    , Glob ==0.10.*
+    , aeson >=2.2 && <2.4
+    , atelier-core >=1.2.0.0 && <1.3
+    , atelier-filesystem >=1.2.0.0 && <1.3
+    , atelier-path >=0.1.0.0 && <0.2
+    , atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process >=0.2.13.0 && <0.3
+    , autodocodec >=0.6 && <0.8
+    , base ==4.*
+    , brick ==3.1.*
+    , bytestring >=0.11 && <0.13
+    , casing ==0.1.*
+    , containers >=0.6 && <0.9
+    , data-default ==0.8.*
+    , directory ==1.3.*
+    , effectful ==2.7.*
+    , effectful-core ==2.7.*
+    , effectful-plugin ==2.2.*
+    , effectful-th ==1.0.*
+    , filepath >=1.4 && <1.6
+    , hashable ==1.5.*
+    , megaparsec >=9.7 && <9.9
+    , mtl ==2.3.*
+    , network ==3.2.*
+    , optparse-applicative ==0.19.*
+    , process ==1.6.*
+    , regex-tdfa >=1.3.2.5 && <1.4
+    , relude ==1.2.*
+    , req >=3.13.4 && <3.14
+    , stm ==2.5.*
+    , tar >=0.6 && <0.8
+    , template-haskell >=2.20 && <2.25
+    , text ==2.1.*
+    , time >=1.12 && <1.17
+    , time-units ==1.0.*
+    , tricorder
+    , tricorder-types >=1.2.0.0 && <1.3
+    , unix ==2.8.*
+    , vty >=6.5 && <6.8
+    , vty-crossplatform ==0.5.*
+    , yaml ==0.11.*
+    , zlib ==0.7.*
   mixins:
       base hiding (Prelude)
   default-language: GHC2021
@@ -348,7 +472,7 @@ executable tricorder-daemon
 
 test-suite tricorder-test
   type: exitcode-stdio-1.0
-  main-is: Driver.hs
+  main-is: Main.hs
   other-modules:
       Unit.Tricorder.Build.ByteSizeSpec
       Unit.Tricorder.Build.EvalCommentSpec
@@ -408,41 +532,56 @@ test-suite tricorder-test
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded -Wno-prepositive-qualified-module
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -Wno-prepositive-qualified-module -threaded -rtsopts -with-rtsopts=-N
   build-tool-depends:
       tasty-discover:tasty-discover
   build-depends:
-      Cabal-syntax >=3.12 && <3.17
+      Cabal >=3.12 && <3.17
+    , Cabal-syntax >=3.12 && <3.17
+    , Glob ==0.10.*
     , aeson >=2.2 && <2.4
-    , atelier-core ==1.2.*
-    , atelier-filesystem ==1.2.*
-    , atelier-path ==0.1.*
-    , atelier-prelude ==0.4.*
-    , atelier-typed-process ==0.2.*
-    , base >=4.18 && <4.23
+    , atelier-core >=1.2.0.0 && <1.3
+    , atelier-filesystem >=1.2.0.0 && <1.3
+    , atelier-path >=0.1.0.0 && <0.2
+    , atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process >=0.2.13.0 && <0.3
+    , autodocodec >=0.6 && <0.8
+    , base ==4.*
+    , brick ==3.1.*
     , bytestring >=0.11 && <0.13
+    , casing ==0.1.*
     , containers >=0.6 && <0.9
     , data-default ==0.8.*
+    , directory ==1.3.*
     , effectful ==2.7.*
     , effectful-core ==2.7.*
     , effectful-plugin ==2.2.*
+    , effectful-th ==1.0.*
     , filepath >=1.4 && <1.6
+    , hashable ==1.5.*
     , megaparsec >=9.7 && <9.9
+    , mtl ==2.3.*
+    , network ==3.2.*
+    , optparse-applicative ==0.19.*
     , process ==1.6.*
     , regex-tdfa >=1.3.2.5 && <1.4
+    , relude ==1.2.*
+    , req >=3.13.4 && <3.14
     , stm ==2.5.*
     , tar >=0.6 && <0.8
     , tasty ==1.5.*
     , tasty-discover ==5.2.*
     , tasty-hunit >=0.10.2 && <0.11
+    , template-haskell >=2.20 && <2.25
     , text ==2.1.*
     , time >=1.12 && <1.17
     , time-units ==1.0.*
-    , tricorder-internal
-    , tricorder-types ==1.2.*
+    , tricorder
+    , tricorder-types >=1.2.0.0 && <1.3
     , typed-process ==0.2.*
-    , unagi-chan ==0.4.*
     , unix ==2.8.*
+    , vty >=6.5 && <6.8
+    , vty-crossplatform ==0.5.*
     , yaml ==0.11.*
     , zlib ==0.7.*
   mixins:
