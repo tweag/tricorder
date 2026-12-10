@@ -23,5 +23,19 @@ in
       meta.synopsis = "Typed, distinct paths for disambiguating between absolute and relative paths, for use with Effectful";
     };
     library.enable = true;
+
+    test = {
+      enable = true;
+      inherit (common.test-suite.bare) ghc-options;
+      component.build-tools = [ "tasty-discover:tasty-discover" ];
+      dependencies = depList [
+        "aeson"
+        "directory"
+        "effectful"
+        "filepath"
+        "tasty"
+        "tasty-hunit"
+      ];
+    };
   };
 }

@@ -14,6 +14,7 @@ in
       author = common.author.original;
       inherit (common.bare) ghc-options;
       prelude.enable = lib.mkForce false;
+      prelude.package = "base";
       meta = {
         category = "Prelude";
         synopsis = "Custom relude-based prelude with Effectful conventions";

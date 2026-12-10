@@ -445,8 +445,11 @@ class Path path where
     -- >>> "foo/" `isPrefixOf` "foo/bar"
     -- True
     --
+    -- The first argument is expected to be a directory, so a trailing path
+    -- separator is added to it.
+    --
     -- >>> "foo" `isPrefixOf` "foo"
-    -- True
+    -- False
     isPrefixOf :: path -> path -> Bool
 
 
