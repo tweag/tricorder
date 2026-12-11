@@ -87,6 +87,18 @@ jobs:
     secrets: inherit
     with:
       package-name: atelier-typed-process
+  release-hackage-atelier-clock:
+    uses: ./.github/workflows/release-hackage-package.yml
+    needs:
+    - checks
+    - release-hackage-atelier-filesystem
+    - release-hackage-atelier-path
+    - release-hackage-atelier-prelude
+    - release-hackage-atelier-typed-process
+    if: ${{ !failure() && needs.checks.result == 'success' }}
+    secrets: inherit
+    with:
+      package-name: atelier-clock
   release-hackage-atelier-core:
     uses: ./.github/workflows/release-hackage-package.yml
     needs:

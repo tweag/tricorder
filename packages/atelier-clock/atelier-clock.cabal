@@ -1,0 +1,73 @@
+cabal-version: 1.18
+
+-- This file has been generated from package.yaml by hpack version 0.38.3.
+--
+-- see: https://github.com/sol/hpack
+
+name:           atelier-clock
+version:        0.0.0.0
+synopsis:       Dead-simple Clock effect for effectful programs
+description:    Mockable Clock effect for querying the current time in effectful programs.
+category:       Atelier
+homepage:       https://github.com/tweag/tricorder#readme
+bug-reports:    https://github.com/tweag/tricorder/issues
+author:         Victor Nascimento Bakke
+maintainer:     victor.bakke@tweag.io
+license:        MIT
+license-file:   LICENSE
+build-type:     Simple
+tested-with:
+    GHC == 9.14.1
+  , GHC == 9.6.7
+  , GHC == 9.8.4
+  , GHC == 9.10.3
+  , GHC == 9.12.4
+extra-doc-files:
+    CHANGELOG.md
+    README.md
+
+source-repository head
+  type: git
+  location: https://github.com/tweag/tricorder
+
+library
+  exposed-modules:
+      Atelier.Clock
+  other-modules:
+      Paths_atelier_clock
+  hs-source-dirs:
+      src
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded
+  build-depends:
+      base >=4.18 && <4.23
+    , effectful-core ==2.7.*
+    , effectful-plugin ==2.2.*
+    , effectful-th ==1.0.*
+    , time >=1.12 && <1.17
+  default-language: GHC2021
+  if impl(GHC >= 9.8)
+    ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
+
+test-suite atelier-clock-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Unit.Atelier.ClockSpec
+      Paths_atelier_clock
+  hs-source-dirs:
+      test
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded -Wno-prepositive-qualified-module
+  build-tool-depends:
+      tasty-discover:tasty-discover
+  build-depends:
+      atelier-clock
+    , base >=4.18 && <4.23
+    , effectful-core ==2.7.*
+    , effectful-plugin ==2.2.*
+    , effectful-th ==1.0.*
+    , tasty ==1.5.*
+    , tasty-hunit >=0.10.2 && <0.11
+    , time >=1.12 && <1.17
+  default-language: GHC2021
+  if impl(GHC >= 9.8)
+    ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
