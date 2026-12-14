@@ -157,11 +157,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795742716,
-        "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
+        "lastModified": 1796777749,
+        "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
         "owner": "cachix",
         "repo": "git-hooks.nix",
-        "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
+        "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
         "type": "github"
       },
       "original": {
@@ -173,11 +173,11 @@
     "hackage": {
       "flake": false,
       "locked": {
-        "lastModified": 1796342165,
-        "narHash": "sha256-HyNPgDzuOmG+4Y+PcWn1KQJigIaLgriKnvjuK/I3GAo=",
+        "lastModified": 1796908030,
+        "narHash": "sha256-aNYkQikHKV9Il1ZbtfL2ShLRRgCDnDgDhXTbh/h03pc=",
         "owner": "ican-group",
         "repo": "hackage.nix",
-        "rev": "0a949d049f3d73fd8bd25bdc6c7e44a810322c88",
+        "rev": "ec5d8ff72e477ab3e3715a171d691b12535c619c",
         "type": "github"
       },
       "original": {
@@ -189,11 +189,11 @@
     "hackage-for-stackage": {
       "flake": false,
       "locked": {
-        "lastModified": 1796342136,
-        "narHash": "sha256-hDzrO5MJxFLuFiK1wYg5NH6w4wFrEkeoCTrkJsI+BEM=",
+        "lastModified": 1796907984,
+        "narHash": "sha256-c5zl0G8AnbMvq6f9Y3Vn/3ifyk71EraosK5JTTDeSVY=",
         "owner": "ican-group",
         "repo": "hackage.nix",
-        "rev": "810912178a6032ccbdbda390c1e50374ce046366",
+        "rev": "faa4d8bcd1c30c6085c9e64258e409014fe1e653",
         "type": "github"
       },
       "original": {
@@ -281,11 +281,11 @@
         "stackage": "stackage"
       },
       "locked": {
-        "lastModified": 1796347397,
-        "narHash": "sha256-UnaT2yoxXAbM9eQLCZcCQ+lR3gls+BYrIk8f4j18NFg=",
+        "lastModified": 1796913973,
+        "narHash": "sha256-IG+2YKs/6smqLikoazMV1sgqPywF/kFyy9lU4YoqzEo=",
         "owner": "ican-group",
         "repo": "haskell.nix",
-        "rev": "c58357188878380c9f478fc908bd45762c11172f",
+        "rev": "86268f436d1120f5e6121a10e498c0271a82a41b",
         "type": "github"
       },
       "original": {
@@ -732,11 +732,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1793494649,
-        "narHash": "sha256-Thn0OE71NF80ZfOMGCgJvKtbCcnnz0fToT/qsvb/Gtc=",
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d357a2b54f0b6dc4aeb4e993190a52cf151b6f24",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
         "type": "github"
       },
       "original": {
@@ -778,11 +778,11 @@
     "stackage": {
       "flake": false,
       "locked": {
-        "lastModified": 1796339574,
-        "narHash": "sha256-OIMnGsmVi0tUz17roGbf3o0ROFnVawPxb5RDe3OCOcA=",
+        "lastModified": 1796905711,
+        "narHash": "sha256-2jBxzoU+FA0UGt8rwo0X0TWxdblaHY/Mo6g37JT/uPQ=",
         "owner": "ican-group",
         "repo": "stackage.nix",
-        "rev": "67c3970f677e6b6642cb68b12e0f75af662176f5",
+        "rev": "60e1cc11b2c9d046ac77b675701149a1da89b229",
         "type": "github"
       },
       "original": {
