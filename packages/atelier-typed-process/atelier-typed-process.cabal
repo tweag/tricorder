@@ -1,27 +1,28 @@
-cabal-version: 1.18
+cabal-version: 2.0
 
--- This file has been generated from package.yaml by hpack version 0.38.3.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
 name:           atelier-typed-process
 version:        0.2.13.0
 synopsis:       typed-process lifted for use with effectful
-description:    Lifted functions from `typed-process` to use with the `effectful` effect system.
+description:    Lifted functions from `typed-process` to use with the `effectful` effect
+                system.
 category:       Atelier
-homepage:       https://github.com/tweag/tricorder#readme
+homepage:       https://github.com/tweag/tricorder
 bug-reports:    https://github.com/tweag/tricorder/issues
-author:         Victor Nascimento Bakke
-maintainer:     victor.bakke@tweag.io
+author:         Victor Nascimento Bakke <victor.bakke@tweag.io>
+maintainer:     Victor Nascimento Bakke <victor.bakke@tweag.io>
+copyright:      ©2026 Tweag
 license:        MIT
 license-file:   LICENSE
 build-type:     Simple
 tested-with:
-    GHC == 9.14.1
-  , GHC == 9.6.7
-  , GHC == 9.8.4
-  , GHC == 9.10.3
-  , GHC == 9.12.4
+    GHC == 9.6
+  , GHC == 9.8
+  , GHC == 9.10
+  , GHC == 9.12
 extra-doc-files:
     CHANGELOG.md
     README.md
@@ -33,10 +34,8 @@ source-repository head
 library
   exposed-modules:
       Atelier.Process.Typed
-  other-modules:
-      Paths_atelier_typed_process
   hs-source-dirs:
-      src
+      lib
   default-extensions:
       BlockArguments
       DataKinds
@@ -54,24 +53,26 @@ library
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin
   build-depends:
-      base >=4.18 && <4.23
+      atelier-prelude >=0.4.1.0 && <0.5
+    , base ==4.*
     , bytestring >=0.11 && <0.13
     , effectful ==2.7.*
     , effectful-core ==2.7.*
     , effectful-plugin ==2.2.*
-    , typed-process >=0.2 && <0.2.14
+    , typed-process ==0.2.*
+  mixins:
+      base hiding (Prelude)
   default-language: GHC2021
   if impl(GHC >= 9.8)
     ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
 
-test-suite atelier-test
+test-suite atelier-typed-process-test
   type: exitcode-stdio-1.0
   main-is: Main.hs
   other-modules:
       Atelier.Process.TypedTest
-      Paths_atelier_typed_process
   hs-source-dirs:
       test
   default-extensions:
@@ -91,19 +92,23 @@ test-suite atelier-test
       StrictData
       TemplateHaskell
       TypeFamilies
-  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -threaded -Wno-prepositive-qualified-module
+  ghc-options: -Weverything -Wno-unsafe -Wno-missing-safe-haskell-mode -Wno-monomorphism-restriction -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-import-lists -Wno-implicit-prelude -Wno-unticked-promoted-constructors -Wno-unused-packages -Wno-all-missed-specialisations -Wno-missed-specialisations -fplugin=Effectful.Plugin -Wno-prepositive-qualified-module -threaded -rtsopts -with-rtsopts=-N
   build-tool-depends:
       tasty-discover:tasty-discover
   build-depends:
-      atelier-typed-process
-    , base >=4.18 && <4.23
+      atelier-prelude >=0.4.1.0 && <0.5
+    , atelier-typed-process
+    , base ==4.*
     , bytestring >=0.11 && <0.13
     , effectful ==2.7.*
     , effectful-core ==2.7.*
     , effectful-plugin ==2.2.*
     , tasty ==1.5.*
+    , tasty-discover ==5.2.*
     , tasty-hunit >=0.10.2 && <0.11
-    , typed-process >=0.2 && <0.2.14
+    , typed-process ==0.2.*
+  mixins:
+      base hiding (Prelude)
   default-language: GHC2021
   if impl(GHC >= 9.8)
     ghc-options: -Wno-missing-poly-kind-signatures -Wno-missing-role-annotations
