@@ -15,6 +15,7 @@ module Unit.Tricorder.Session.Helpers
 where
 
 import Atelier.FileSystem.Path ((</>))
+import Control.Concurrent.MVar (MVar, newMVar, putMVar, takeMVar)
 import Control.Exception (bracket)
 import Distribution.PackageDescription (GenericPackageDescription)
 import Distribution.PackageDescription.Parsec (parseGenericPackageDescriptionMaybe)
@@ -22,6 +23,7 @@ import Effectful (IOE, runEff)
 import Effectful.Exception (finally)
 import Effectful.FileSystem (FileSystem, runFileSystem)
 import System.Environment (lookupEnv, setEnv, unsetEnv)
+import System.IO.Unsafe (unsafePerformIO)
 import System.Posix.Temp (mkdtemp)
 
 import Atelier.FileSystem.Directory qualified as Directory
@@ -218,10 +220,21 @@ withProjectFiles files act =
 -- | Run an action with @$HOME@ pointing at the given directory (and
 -- @$XDG_CACHE_HOME@ unset, so XDG lookups fall back to @$HOME/.cache@),
 -- restoring the previous values afterwards. These are process-global, so tests
--- using this must not run concurrently with each other (see
--- 'dependentTestGroup').
+-- using this must not run concurrently with each other, including across test
+-- groups, so a global lock serialises every use.
 withHome :: (IOE :> es) => Path.Absolute -> Eff es a -> Eff es a
 withHome home act = do
+    liftIO $ takeMVar homeLock
+    withHome' home act `finally` liftIO (putMVar homeLock ())
+
+
+homeLock :: MVar ()
+homeLock = unsafePerformIO (newMVar ())
+{-# NOINLINE homeLock #-}
+
+
+withHome' :: (IOE :> es) => Path.Absolute -> Eff es a -> Eff es a
+withHome' home act = do
     oldHome <- liftIO $ lookupEnv "HOME"
     oldXdgCache <- liftIO $ lookupEnv "XDG_CACHE_HOME"
     liftIO $ setEnv "HOME" (Path.toFilePath home)
