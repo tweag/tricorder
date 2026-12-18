@@ -9,11 +9,9 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  ghc-versions:
-    name: Get GHC versions
+  enumerate-checks:
+    name: Enumerate checks
     runs-on: ubuntu-latest
-    outputs:
-      versions: ${{ steps.compute.outputs.ghc-versions }}
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
@@ -21,51 +19,28 @@ jobs:
           nix_path: nixpkgs=channel:nixos-unstable
           extra_nix_config: |
             experimental-features = nix-command flakes
-      - name: Compute GHC versions
-        id: compute
-        shell: bash
-        run: |
-          versions=$(
-            nix eval --json --file nix/package/common.nix \
-              | jq -c '."ghc-versions" | [.[] | "ghc" + gsub("\\."; "")]'
-          )
-          echo "ghc-versions=$versions" >> "$GITHUB_OUTPUT"
+            accept-flake-config = true
+            extra-substituters = https://cache.iog.io
+            extra-trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ=
+      - run: |
+          checks="$(nix eval .#checks --apply 'checks:
+            with builtins;
+            foldl\' (x: y: x ++ y) [] (
+              map (
+                system: map (name: {inherit system name;}) (attrNames checks.${system})
+              ) (attrNames checks)
+            )' --json --no-pretty)"
+          echo "checks=$checks" >> "$GITHUB_OUTPUT"
 
   flake-check:
-    needs: ghc-versions
-    name: Check default flake checks
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
-        with:
-          nix_path: nixpkgs=channel:nixos-unstable
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
-            extra-substituters = https://cache.iog.io
-            extra-trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ=
-      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
-        with:
-          name: tweag-tricorder
-          authToken: "${{ secrets.CACHIX_TWEAG_TRICORDER_AUTH_TOKEN }}"
-      - run: nix flake check -L
-
-  ghc-check:
-    needs: ghc-versions
-    name: Check ${{ matrix.system }}/${{ matrix.ghc-version }}
-    runs-on: ${{ matrix.os }}
+    name: Check flake checks (${{ matrix.system }}/${{ matrix.check }})
+    runs-on: ${{ (matrix.check.system == "aarch64-linux" && "ubuntu-26.04-arm") || (matrix.check.system == "aarch64-darwin" && "macos-latest") || "x86_64-linux" }}
+    needs:
+      - enumerate-checks
     strategy:
+      fail-fast: true
       matrix:
-        os:
-          - macos-latest
-          - ubuntu-latest
-        ghc-version: ${{ fromJson(needs.ghc-versions.outputs.versions) }}
-        include:
-          - os: macos-latest
-            system: aarch64-darwin
-          - os: ubuntu-latest
-            system: x86_64-linux
+        check: ${{ fromJSON(needs.enumerate-checks.outputs.checks) }}
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
@@ -80,7 +55,7 @@ jobs:
         with:
           name: tweag-tricorder
           authToken: "${{ secrets.CACHIX_TWEAG_TRICORDER_AUTH_TOKEN }}"
-      - run: nix build '.#legacyPackages.${{ matrix.system }}.${{ matrix.ghc-version }}.all-checks' -L
+      - run: nix build ".#checks.${{ matrix.check.system }}.\"${{ matrix.check.name }}\"" -L
 
   devshell-check:
     name: Build development shell (${{ matrix.system }})
@@ -109,46 +84,13 @@ jobs:
       - name: Build and cache the default development shell
         run: nix build --no-link -L '.#devShells.${{ matrix.system }}.default'
 
-  static-check:
-    name: Static binary portability (${{ matrix.system }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        os:
-          - macos-latest
-          - ubuntu-latest
-        include:
-          - os: macos-latest
-            system: aarch64-darwin
-          - os: ubuntu-latest
-            system: x86_64-linux
-    steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
-        with:
-          nix_path: nixpkgs=channel:nixos-unstable
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
-            extra-substituters = https://cache.iog.io
-            extra-trusted-public-keys = hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ=
-      - uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
-        with:
-          name: tweag-tricorder
-          authToken: "${{ secrets.CACHIX_TWEAG_TRICORDER_AUTH_TOKEN }}"
-      - run: nix build '.#checks.${{ matrix.system }}.tricorder-static-portable' -L
-      - run: nix build '.#checks.${{ matrix.system }}.tricorder-daemon-static-portable' -L
-      - run: nix build '.#checks.${{ matrix.system }}.tricorder-mcp-static-portable' -L
-
   results:
     name: Results
     runs-on: ubuntu-latest
     if: always()
     needs:
-      - ghc-check
       - flake-check
       - devshell-check
-      - static-check
     steps:
       - run: |
           echo '${{ toJson(needs) }}' | jq -e 'all(.[]; .result == "success")'
