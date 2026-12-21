@@ -26,7 +26,7 @@ jobs:
       tag: ${{ steps.tagging.outputs.name }}
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
         with:
           nix_path: nixpkgs=channel:nixos-unstable
           extra_nix_config: |
@@ -55,7 +55,7 @@ jobs:
         run: |
           version=$(nix eval --raw --file nix/package/common.nix --apply 'x: x.default-ghc-version')
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426
         if: ${{ steps.tagging.outputs.created }}
         with:
           ghc-version: ${{ steps.ghc-version.outputs.version }}
