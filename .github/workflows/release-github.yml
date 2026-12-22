@@ -69,29 +69,28 @@ jobs:
         with:
           name: tweag-tricorder
           authToken: "${{ secrets.CACHIX_TWEAG_TRICORDER_AUTH_TOKEN }}"
-      - name: Build
-        run: nix build '.#${{ needs.meta.outputs.package }}-static'
+      - name: Build (Linux)
+        if: ${{ matrix.system != 'aarch64-darwin' }}
+        run: |
+          podman build -t '${{ needs.meta.outputs.package }}-static:latest' --target '${{ needs.meta.outputs.package }}-static' .
+          id="$(podman create '${{ needs.meta.outputs.package }}-static:latest')"
+          podman cp "$id:/out/${{ needs.meta.outputs.package }}" '${{ needs.meta.outputs.package }}_${{ matrix.system }}'
+      - name: Build (MacOS)
+        if: ${{ matrix.system == 'aarch64-darwin' }}
+        run: |
+          cabal build '${{ needs.meta.outputs.package }}:exe:${{ needs.meta.outputs.package }}' \
+            --disable-executable-dynamic \
+            --enable-optimization=2
+          cp "$(cabal list-bin '${{ needs.meta.outputs.package }}:exe:${{ needs.meta.outputs.package }}')" \
+            '${{ needs.meta.outputs.package }}_${{ matrix.system }}'
       - name: Compress
         run: |
           compressed_name="${{ needs.meta.outputs.package }}_${{ matrix.system }}"
-          cat 'result/bin/${{ needs.meta.outputs.package }}' | gzip > "$compressed_name.gz"
+          cat "$compressed_name" | gzip > "$compressed_name.gz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ needs.meta.outputs.package }}_${{ matrix.system }}
           path: ${{ needs.meta.outputs.package }}_${{ matrix.system }}.gz
-          archive: false
-      # The daemon is released as an extra artifact alongside the tricorder CLI.
-      - name: Build daemon
-        if: needs.meta.outputs.package == 'tricorder'
-        run: nix build --out-link result-daemon '.#tricorder-daemon-static'
-      - name: Compress daemon
-        if: needs.meta.outputs.package == 'tricorder'
-        run: gzip --stdout result-daemon/bin/tricorder-daemon > "tricorder-daemon_${{ matrix.system }}.gz"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: needs.meta.outputs.package == 'tricorder'
-        with:
-          name: tricorder-daemon_${{ matrix.system }}
-          path: tricorder-daemon_${{ matrix.system }}.gz
           archive: false
 
   publish-github:
@@ -137,12 +136,6 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: ${{ needs.meta.outputs.package }}_*
-          path: binaries
-          merge-multiple: true
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        if: needs.meta.outputs.package == 'tricorder'
-        with:
-          pattern: tricorder-daemon_*
           path: binaries
           merge-multiple: true
       - name: Publish to GitHub

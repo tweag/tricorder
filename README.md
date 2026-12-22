@@ -50,9 +50,9 @@ If you have [Nix] installed, you can quickly test Tricorder out with the followi
 nix run --accept-flake-config github:tweag/tricorder -- ui
 ```
 
-`--accept-flake-config` makes Nix use the binary caches declared in the flake
-(`tweag-tricorder.cachix.org` and `cache.iog.io`). Without it, Nix builds
-Tricorder and the Haskell toolchain from source.
+`--accept-flake-config` makes Nix use the binary cache declared in the flake
+(`tweag-tricorder.cachix.org`). Without it, Nix builds Tricorder and the
+Haskell toolchain from source.
 
 ## Usage
 
