@@ -46,15 +46,11 @@ filePathToAbsolute path
 
 instance T.Read Absolute where
     readPrec = do
-        firstChar <- T.get
-        case firstChar of
-            '/' -> do
-                rest <- T.readPrec
-                let path = '/' : rest
-                if Path.isValid path
-                    then pure $ UnsafeMkAbsolute path
-                    else fail "Not a valid absolute path"
-            _ -> fail "not an absolute path"
+        path <- T.readPrec
+        case filePathToAbsolute path of
+            Right p | Path.isValid path -> pure p
+            Right _ -> fail "Not a valid absolute path"
+            Left err -> fail (toString err)
 
 
 unsafeMapAbsolute :: (FilePath -> FilePath) -> Absolute -> Absolute
@@ -75,15 +71,11 @@ filePathToRelative path
 
 instance T.Read Relative where
     readPrec = do
-        firstChar <- T.get
-        case firstChar of
-            '/' -> fail "not a relative path"
-            x -> do
-                rest <- T.readPrec
-                let path = x : rest
-                if Path.isValid path
-                    then pure $ UnsafeMkRelative path
-                    else fail "Not a valid relative path"
+        path <- T.readPrec
+        case filePathToRelative path of
+            Right p | Path.isValid path -> pure p
+            Right _ -> fail "Not a valid relative path"
+            Left err -> fail (toString err)
 
 
 unsafeMapRelative :: (FilePath -> FilePath) -> Relative -> Relative
